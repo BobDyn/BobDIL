@@ -34,6 +34,20 @@ namespace BobDIL
             {
                 DrawMainMenu(width,height); GUI.matrix=old; return;
             }
+            if(session.Replaying)
+            {
+                Panel(new Rect(18,18,278,84));
+                Label(new Rect(30,26,254,30),"BOBDIL  /  LAP REPLAY",new GUIStyle(title){fontSize=18},accent);
+                Label(new Rect(30,58,252,23),session.track.TrackName+"  ·  "+session.view.mode,small);
+                Panel(new Rect(width/2-155,18,310,80));
+                Label(new Rect(width/2-140,22,285,33),TimeText(session.Elapsed)+"  /  "+TimeText(session.ReplayDuration),title);
+                Label(new Rect(width/2-140,56,284,22),session.Paused?"Paused    ·    Space to play":"Flying lap    ·    120 Hz recording",small);
+                Meter(new Rect(width/2-140,82,280,4),(float)(session.Elapsed/session.ReplayDuration),accent);
+                DrawMap(new Rect(width-218,18,200,190));DrawInstruments(width,height);DrawForceInstruments(width,height);
+                Panel(new Rect(16,height-42,670,34));
+                Label(new Rect(26,height-35,655,23),"Space   Play / pause     ← / →   Seek 5 s     C   Camera     1   Cockpit     R   Restart     Esc   Exit",small);
+                GUI.matrix=old;return;
+            }
             Panel(new Rect(18,18,260,78));
             Label(new Rect(32,26,235,28),"BOBDIL / PRACTICE",new GUIStyle(title){fontSize=18},accent);
             Label(new Rect(32,57,235,20),session.track.TrackName,small);

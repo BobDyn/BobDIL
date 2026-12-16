@@ -47,3 +47,4 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*_import.py' -v
           python -m unittest discover -s tests -p test_campus.py -v
+          python -m unittest discover -s tests -p test_replay.py -v
