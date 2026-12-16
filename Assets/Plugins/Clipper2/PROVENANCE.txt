@@ -1,0 +1,5 @@
+Clipper2 by Angus Johnson, tag Clipper2_1.5.4
+https://github.com/AngusJohnson/Clipper2/tree/Clipper2_1.5.4/CSharp/Clipper2Lib
+Boost Software License 1.0; see LICENSE.txt. Unmodified C# sources.
+HashCode.cs also retains its embedded .NET Foundation MIT and xxHash BSD notices.
+Used to offset and merge course barrier outlines without putting walls across neighboring track sections.
