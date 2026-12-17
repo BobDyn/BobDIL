@@ -1,0 +1,33 @@
+name: BobDIL CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bobdil-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    name: Native FMI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/native
+      - run: python3 -m unittest discover -s tests -p test_boundary.py -v
+  tools:
+    name: Python Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q tools tests
+      - run: python tools/prepare_fmu.py --help
+      - run: python tools/smoke_test.py --help
