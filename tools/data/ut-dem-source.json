@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "OBJECTID": 129425,
+    "Name": "TX_Central_B1_2017",
+    "MinPS": 0,
+    "MaxPS": 10,
+    "LowPS": 1,
+    "HighPS": 16,
+    "Category": 1,
+    "Tag": "Dataset",
+    "GroupName": "",
+    "ProductName": "USGS_3DEP",
+    "CenterX": -10875895.03848379,
+    "CenterY": 3544797.49920077,
+    "ZOrder": null,
+    "Shape_Length": 46480.38216438162,
+    "Shape_Area": 135025772.59548426,
+    "Dataset_ID": "usgs",
+    "Best": 80145,
+    "DEM_Type": 1,
+    "Source": "USGS",
+    "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+    "AcquisitionDate": 1490140800000,
+    "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TX_Central_B1_2017/TIFF/USGS_one_meter_x62y336_TX_Central_B1_2017.tif",
+    "Metadata": "D:\\USGS_3DEP\\data\\1m\\TX_Central_B1_2017\\USGS_one_meter_x62y336_TX_Central_B1_2017.xml",
+    "pubdate": 20200330,
+    "title": "USGS one meter x62y336 TX Central B1 2017",
+    "Resolution_X": null,
+    "Resolution_Y": null,
+    "Cdate": null,
+    "StartDate": 20170128,
+    "EndDate": "20170322"
+  },
+  "retrieved": "2026-12-13",
+  "sourceResolutionMetres": 1,
+  "cropBoundsNad83Utm14": [
+    619828,
+    3349672,
+    623028,
+    3352972
+  ],
+  "actualCropBoundsNad83Utm14": [
+    619994,
+    3349994,
+    623028,
+    3352972
+  ],
+  "sha256": "4cb2589e905a22132c67dd4ac699401db8117c636748210fa0168d152d1b37d8"
+}

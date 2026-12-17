@@ -46,3 +46,4 @@ jobs:
           BOBSIM_ROOT: ${{ github.workspace }}/BobSim
         run: |
           python -m unittest discover -s tests -p 'test_*_import.py' -v
+          python -m unittest discover -s tests -p test_campus.py -v

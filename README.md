@@ -49,3 +49,13 @@ The Design page edits frame attachment references, tube topology and visual fini
 ## Asset sources
 
 Environment credits and licensing are in [ATTRIBUTION.txt](Assets/BobDIL/Resources/Environment/ATTRIBUTION.txt). The project includes the Inter license alongside the font, Clipper2 with its Boost license and FMI headers with the original BSD notices. OpenStreetMap contributors provide surrounding street geometry under the [Open Database License](https://www.openstreetmap.org/copyright). Vehicle redistribution depends on the specific export and its dependencies.
+
+## Campus data
+
+[Geographic source notes](tools/data/README.md) document the projection, authorship and map limits. The shipped grid runs offline. The optional generators use NumPy, pyproj, rasterio and Shapely 2.1 or later. The first command fetches the public USGS crop, which stays outside Git.
+
+```sh
+python tools/fetch_campus_elevation.py
+python tools/create_speedway.py
+python tools/create_campus_elevation.py
+```

@@ -28,3 +28,5 @@ __pycache__/
 /Builds/
 /MemoryCaptures/
 /Recordings/
+
+/tools/data/ut-dem-2017.tif
