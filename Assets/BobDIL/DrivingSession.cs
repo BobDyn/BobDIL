@@ -121,6 +121,13 @@ namespace BobDIL
         void Start()
         {
             var args=Environment.GetCommandLineArgs();
+            int replay=Array.IndexOf(args,"-recordedLap");
+            if(replay>=0)
+            {
+                try { if(replay+1>=args.Length) throw new ArgumentException("Missing recording file."); OpenLap(args[replay+1],Array.IndexOf(args,"-verifyLap")>=0); }
+                catch(Exception e) { Debug.LogException(e); Application.Quit(1); }
+                return;
+            }
             if(Array.IndexOf(args,"-michiganPractice")<0) return;
             // An explicit practice launch should never substitute another course or an old vehicle on import failure.
             if(Array.IndexOf(args,"-importFmu")>=0)
@@ -205,6 +212,7 @@ namespace BobDIL
         }
         void Update()
         {
+            if(Replaying) { UpdateLap();return; }
             if(Keyboard==null) return;
             // Presentation cadence is separate from the fixed-step driving clock.
             // Enter driving cadence while the worker initializes. The first
@@ -442,7 +450,7 @@ namespace BobDIL
             catch(Exception error) { telemetry.Dispose(); Notify("Recording unavailable: "+error.Message); }
         }
         public void Notify(string message) { Message=message; messageUntil=Time.unscaledTime+7; }
-        void OnApplicationFocus(bool focused) { if(!focused && Keyboard!=null) { if(!MainMenu) Pause(); else Keyboard.Save(); } }
+        void OnApplicationFocus(bool focused) { if(!focused && Keyboard!=null && !Replaying) { if(!MainMenu) Pause(); else Keyboard.Save(); } }
         void ReleaseModel()
         {
             if(worker!=null) { worker.Dispose(); worker=null; }
