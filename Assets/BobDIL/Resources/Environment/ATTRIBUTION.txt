@@ -1,0 +1,59 @@
+Poly Haven CC0 assets, downloaded 2026-12-12 at 1K (materials) and 2K (sky) resolution.
+License: https://polyhaven.com/license (CC0 1.0)
+
+Asphalt 02 — Rob Tuytel
+https://polyhaven.com/a/asphalt_02
+asphalt_diff.jpg, asphalt_nor_gl.jpg, asphalt_rough.jpg
+Source maps: asphalt_02_diff_1k.jpg, asphalt_02_nor_gl_1k.jpg, asphalt_02_rough_1k.jpg
+3 metre material width. Diffuse uses sRGB; normal and roughness use linear data.
+
+Qwantani Noon (Pure Sky) — Greg Zaal, Jarod Guest
+https://polyhaven.com/a/qwantani_noon_puresky
+daylight.hdr: qwantani_noon_puresky_2k.hdr
+Used for sky, sun alignment and static reflections.
+
+Cannabis perimeter plants — BobDIL
+Cannabis/fan_leaf.png: generated specifically for this project with OpenAI imagegen,
+2026-12-12. Transparent seven-leaflet fan-leaf texture, not a photographed specimen.
+Three deterministic 3D plant variants and their distance meshes are built by
+CannabisPlantMesh.cs. Curved leaf surfaces, stems, placement and wind are original
+project geometry/code. Trackside cannabis is retained alongside the campus woodland.
+
+Tree Small 02 — Rico Cilliers, Poly Haven, CC0
+https://polyhaven.com/a/tree_small_02
+Woodland/TreeNear.fbx and branch/leaves/trunk maps.
+Reduced geometry from the source LOD1, with photographed foliage and bark.
+Woodland/distant_tree.png is rendered from that mesh by Editor/WoodlandImpostor.cs;
+its dimensions are stored in distant_tree.json. Distant woodland uses two triangles
+per tree, rather than the retired decimated far mesh.
+Used as broadleaf campus/woodland vegetation; not an exact live oak species model.
+
+Campus architecture and terrain — original BobDIL procedural geometry.
+Recognizable approximations, not survey/CAD reproductions or a geographic campus map.
+Visual references (photographs are not redistributed):
+https://pwp-la.squarespace.com/projects/uta-speedway-and-the-east-mall
+https://www.ennead.com/work/eerc
+https://projects.vitroglazings.com/gates-computer-science-complex-and-dell-hall-university-of-texas-at-austin
+https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/utm/etc/
+
+San Jacinto neighborhood references (reference only; photos not redistributed):
+https://austintacojoint.com/ — UT/San Jacinto storefront
+https://oakview.psprop.net/ — Oakview community and entry sign
+https://www.atproperties.com/1999676/2901-san-jacinto-blvd-205-austin-texas-78705-unlockmls — exterior
+West Campus skyline is an original representative mix of apartment towers,
+not a claim to reproduce particular current buildings or their surveyed heights.
+
+GEOGRAPHIC CAMPUS LAYOUT (2026-12-13)
+UT Austin / TRecs LIS public building footprints and Street_Centerline layers.
+https://services9.arcgis.com/w9x0fkENXvuWZY26/ArcGIS/rest/services/Austin_Active_Bldgs_WGS/FeatureServer
+https://services9.arcgis.com/w9x0fkENXvuWZY26/ArcGIS/rest/services/Street_Centerline/FeatureServer
+Surrounding buildings, streets and walkways: © OpenStreetMap contributors, ODbL.
+https://www.openstreetmap.org/copyright
+Cached source data, exact projection and limitations: tools/data/README.md.
+These replace the previous artistic campus placement. Architectural details and
+unknown building heights remain procedural approximations.
+
+Michigan endurance course, 1K diffuse, OpenGL normal and roughness maps (CC0)
+Asphalt 03, https://polyhaven.com/a/asphalt_03
+Concrete Wall 007, https://polyhaven.com/a/concrete_wall_007
+Files retain the source names without the _1k suffix.

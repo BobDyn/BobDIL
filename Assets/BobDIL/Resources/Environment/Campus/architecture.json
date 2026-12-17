@@ -1,0 +1,46 @@
+{
+  "schema": "bobdil.architecture.v1",
+  "profiles": [
+    {
+      "abbreviation": "PMA",
+      "reference": "https://astronomy.utexas.edu/sites/default/files/uploads/images/default/PMA_from_Tower.jpg",
+      "description": "Stepped tan masonry towers; deep beveled horizontal window groups. Proportions estimated from exterior photograph.",
+      "floorHeight": 4.7, "bayWidth": 6.7, "windowRatio": 0.68,
+      "windowHeight": 1.65, "recess": 0.55, "bevel": 0.28,
+      "mullions": 3, "masonryMode": 0,
+      "masonry": {"r":0.59,"g":0.49,"b":0.41,"a":1},
+      "glass": {"r":0.11,"g":0.12,"b":0.12,"a":1}
+    },
+    {
+      "abbreviation": "ETC",
+      "reference": "https://me.utexas.edu/about/facilities/",
+      "description": "Pale concrete bands and recessed horizontal window groups. Proportions estimated from UT exterior photograph.",
+      "floorHeight": 3.8, "bayWidth": 7.4, "windowRatio": 0.83,
+      "windowHeight": 1.55, "recess": 0.45, "bevel": 0.19,
+      "mullions": 4, "masonryMode": 0,
+      "masonry": {"r":0.66,"g":0.62,"b":0.55,"a":1},
+      "glass": {"r":0.16,"g":0.19,"b":0.20,"a":1}
+    },
+    {
+      "abbreviation": "GDC",
+      "reference": "https://projects.vitroglazings.com/gates-computer-science-complex-and-dell-hall-university-of-texas-at-austin",
+      "description": "Warm brick wings with recessed glazing and a terracotta-screened west entrance. Proportions estimated from exterior photographs.",
+      "floorHeight": 4.3, "bayWidth": 4.7, "windowRatio": 0.72,
+      "windowHeight": 2.6, "recess": 0.4, "bevel": 0.06,
+      "mullions": 1, "masonryMode": 1,
+      "masonry": {"r":0.56,"g":0.32,"b":0.18,"a":1},
+      "glass": {"r":0.16,"g":0.22,"b":0.24,"a":1}
+    },
+    {
+      "abbreviation": "EER",
+      "reference": "https://ennead.com/work/eerc/",
+      "description": "Limestone towers, tall glazing bays and a low central atrium. Proportions estimated from architect's plan and exterior photographs.",
+      "floorHeight": 4.05, "bayWidth": 3.1, "windowRatio": 0.64,
+      "windowHeight": 3.1, "recess": 0.28, "bevel": 0.03,
+      "mullions": 1, "masonryMode": 0,
+      "windowPattern": [0.25,0.38,0.18,0.72],
+      "masonry": {"r":0.69,"g":0.65,"b":0.56,"a":1},
+      "glass": {"r":0.18,"g":0.26,"b":0.29,"a":1}
+    }
+  ]
+}

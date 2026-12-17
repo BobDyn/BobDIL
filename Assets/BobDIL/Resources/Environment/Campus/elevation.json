@@ -1,0 +1,14 @@
+{
+  "schema": "bobdil.elevation.v1",
+  "source": "USGS 3DEP TX_Central_B1_2017",
+  "verticalDatum": "NAVD88 metres",
+  "acquired": "2017-01-28 / 2017-03-22",
+  "sourceResolutionMetres": 1,
+  "originElevationMetres": 163.71593655379385,
+  "minX": -1250,
+  "minZ": -800,
+  "step": 5,
+  "width": 491,
+  "height": 501,
+  "gridSha256": "e3fefe70dcd1615d57ede9baf3bd02bee43a73892dc94580b55223c1efc34dc1"
+}

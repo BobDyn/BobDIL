@@ -29,3 +29,23 @@ python tools/import_visuals.py --help
 ```
 
 The visual importer keeps frame attachment references, tube topology and finishes separate from the FMU calibration. Importing a visual configuration leaves the simulation parameters alone.
+
+## Driving practice
+
+Unity 6000.6.12f1 opens `Assets/BobDIL/Practice.unity` with the built-in renderer. After the native build, `cmake --install build/native` installs the plugin under Assets. A trusted driver-controlled FMU can be staged before building or imported in the Garage. The placeholder EV is available separately for testing the scene. The public project includes no vehicle binaries.
+
+```sh
+python tools/prepare_fmu.py ../BobSim/Build/driving/LiteDirect.fmu --destination Assets/StreamingAssets/LiteDIL
+"$UNITY" -batchmode -nographics -quit -projectPath "$PWD" -executeMethod PracticeBuild.Run
+build/practice-player/BobDIL.x86_64 -michiganPractice
+```
+
+The Garage accepts local FMI 2.0 Co-Simulation archives through **Import FMU**. Each saved vehicle has a content-addressed copy under the user's application data directory. The Linux picker uses Zenity. A launch with `-importFmu /path/to/vehicle.fmu -vehicleName Baseline` selects the imported vehicle. Any import failure leaves the existing selection intact.
+
+Practice runs physics at 120 Hz on its own worker and presents interpolated frames. The LiteDirect adapter ramps accelerator, brake and handwheel commands over each interval. A paused or failed session can be reset from the menu. Steering torque and the tire force display are available when the FMU exposes the relevant channels. Ellipse axes use the MF5.2 pure-slip peak at zero camber and the measured load.
+
+The Design page edits frame attachment references, tube topology and visual finish. The example body and seat are illustrative. Changes to finishes and panels have no effect on the compiled dynamics. The Michigan paddock, perimeter, grandstands and garage positions are approximate. Speedway Campus Loop is also selectable.
+
+## Asset sources
+
+Environment credits and licensing are in [ATTRIBUTION.txt](Assets/BobDIL/Resources/Environment/ATTRIBUTION.txt). The project includes the Inter license alongside the font, Clipper2 with its Boost license and FMI headers with the original BSD notices. OpenStreetMap contributors provide surrounding street geometry under the [Open Database License](https://www.openstreetmap.org/copyright). Vehicle redistribution depends on the specific export and its dependencies.
