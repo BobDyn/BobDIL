@@ -14,6 +14,7 @@ from tools.export_replay import (
     COURSE,
     COURSES,
     course_year,
+    dashboard,
     frames_for,
     interval,
     packet,
@@ -123,3 +124,30 @@ class ReplayTests(unittest.TestCase):
         frames = np.frombuffer(data, dtype="<f4", offset=24).reshape(-1, 44)
         np.testing.assert_equal(frames[:, 7], np.arange(3, 7))
         np.testing.assert_allclose(frames[:, -3], commands[2:, 0])
+
+    def test_dashboard_tracks_recorded_course_and_duration(self):
+        with tempfile.TemporaryDirectory() as folder:
+            study = Path(folder)
+            a = np.zeros((121, 98))
+            a[:, 0] = np.arange(121) / 120
+            np.savetxt(study / "telemetry.csv", a, delimiter=",", header="test")
+            for year, count in ((2019, 527), (2022, 441)):
+                result = dict(
+                    lap=2,
+                    lap_s=1.0,
+                    path_m=12.0,
+                    max_kmh=43.2,
+                    steering_max_deg=9.0,
+                    course_sha256=hashlib.sha256(
+                        COURSES[year].read_bytes()
+                    ).hexdigest(),
+                )
+                dashboard(study, result)
+                html = (study / "replay.html").read_text()
+                self.assertIn(f"{year} SAE plan", html)
+                self.assertIn("Flying lap 2", html)
+                payload, _ = json.JSONDecoder().raw_decode(
+                    html.split("const data=", 1)[1]
+                )
+                self.assertEqual(len(payload["cones"]), count)
+                self.assertEqual(payload["v"][-1][0], 1.0)
