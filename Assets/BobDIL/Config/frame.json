@@ -1,0 +1,912 @@
+{
+  "schema": "bobdil.frame.v1",
+  "name": "Editable starter chassis (example)",
+  "kind": "spaceframe",
+  "source_sha256": "361879d511a3547645ac58f44e81c4090d7b54a20905d944067369f40ce3296a",
+  "nodes": [
+    {
+      "id": "front.left.suspension.upper_fore_i",
+      "hardpoint": "front.left.suspension.upper_fore_i_m"
+    },
+    {
+      "id": "front.left.suspension.upper_aft_i",
+      "hardpoint": "front.left.suspension.upper_aft_i_m"
+    },
+    {
+      "id": "front.left.suspension.lower_fore_i",
+      "hardpoint": "front.left.suspension.lower_fore_i_m"
+    },
+    {
+      "id": "front.left.suspension.lower_aft_i",
+      "hardpoint": "front.left.suspension.lower_aft_i_m"
+    },
+    {
+      "id": "front.left.steering.rack_pickup",
+      "hardpoint": "front.left.steering.rack_pickup_m"
+    },
+    {
+      "id": "front.left.actuation.shock.mount",
+      "hardpoint": "front.left.actuation.shock.mount_m"
+    },
+    {
+      "id": "front.left.actuation.bellcrank.pivot",
+      "hardpoint": "front.left.actuation.bellcrank.pivot_m"
+    },
+    {
+      "id": "front.right.suspension.upper_fore_i",
+      "hardpoint": "front.right.suspension.upper_fore_i_m"
+    },
+    {
+      "id": "front.right.suspension.upper_aft_i",
+      "hardpoint": "front.right.suspension.upper_aft_i_m"
+    },
+    {
+      "id": "front.right.suspension.lower_fore_i",
+      "hardpoint": "front.right.suspension.lower_fore_i_m"
+    },
+    {
+      "id": "front.right.suspension.lower_aft_i",
+      "hardpoint": "front.right.suspension.lower_aft_i_m"
+    },
+    {
+      "id": "front.right.steering.rack_pickup",
+      "hardpoint": "front.right.steering.rack_pickup_m"
+    },
+    {
+      "id": "front.right.actuation.shock.mount",
+      "hardpoint": "front.right.actuation.shock.mount_m"
+    },
+    {
+      "id": "front.right.actuation.bellcrank.pivot",
+      "hardpoint": "front.right.actuation.bellcrank.pivot_m"
+    },
+    {
+      "id": "rear.left.suspension.upper_fore_i",
+      "hardpoint": "rear.left.suspension.upper_fore_i_m"
+    },
+    {
+      "id": "rear.left.suspension.upper_aft_i",
+      "hardpoint": "rear.left.suspension.upper_aft_i_m"
+    },
+    {
+      "id": "rear.left.suspension.lower_fore_i",
+      "hardpoint": "rear.left.suspension.lower_fore_i_m"
+    },
+    {
+      "id": "rear.left.suspension.lower_aft_i",
+      "hardpoint": "rear.left.suspension.lower_aft_i_m"
+    },
+    {
+      "id": "rear.left.steering.rack_pickup",
+      "hardpoint": "rear.left.steering.rack_pickup_m"
+    },
+    {
+      "id": "rear.left.actuation.shock.mount",
+      "hardpoint": "rear.left.actuation.shock.mount_m"
+    },
+    {
+      "id": "rear.left.actuation.bellcrank.pivot",
+      "hardpoint": "rear.left.actuation.bellcrank.pivot_m"
+    },
+    {
+      "id": "rear.right.suspension.upper_fore_i",
+      "hardpoint": "rear.right.suspension.upper_fore_i_m"
+    },
+    {
+      "id": "rear.right.suspension.upper_aft_i",
+      "hardpoint": "rear.right.suspension.upper_aft_i_m"
+    },
+    {
+      "id": "rear.right.suspension.lower_fore_i",
+      "hardpoint": "rear.right.suspension.lower_fore_i_m"
+    },
+    {
+      "id": "rear.right.suspension.lower_aft_i",
+      "hardpoint": "rear.right.suspension.lower_aft_i_m"
+    },
+    {
+      "id": "rear.right.steering.rack_pickup",
+      "hardpoint": "rear.right.steering.rack_pickup_m"
+    },
+    {
+      "id": "rear.right.actuation.shock.mount",
+      "hardpoint": "rear.right.actuation.shock.mount_m"
+    },
+    {
+      "id": "rear.right.actuation.bellcrank.pivot",
+      "hardpoint": "rear.right.actuation.bellcrank.pivot_m"
+    },
+    {
+      "id": "nose.L.bottom",
+      "position_m": [
+        0.36,
+        0.22,
+        0.1
+      ]
+    },
+    {
+      "id": "nose.L.top",
+      "position_m": [
+        0.36,
+        0.22,
+        0.37
+      ]
+    },
+    {
+      "id": "nose.R.bottom",
+      "position_m": [
+        0.36,
+        -0.22,
+        0.1
+      ]
+    },
+    {
+      "id": "nose.R.top",
+      "position_m": [
+        0.36,
+        -0.22,
+        0.37
+      ]
+    },
+    {
+      "id": "dash.L.bottom",
+      "position_m": [
+        -0.32,
+        0.28,
+        0.1
+      ]
+    },
+    {
+      "id": "dash.L.top",
+      "position_m": [
+        -0.32,
+        0.28,
+        0.5
+      ]
+    },
+    {
+      "id": "dash.R.bottom",
+      "position_m": [
+        -0.32,
+        -0.28,
+        0.1
+      ]
+    },
+    {
+      "id": "dash.R.top",
+      "position_m": [
+        -0.32,
+        -0.28,
+        0.5
+      ]
+    },
+    {
+      "id": "main.L.bottom",
+      "position_m": [
+        -1.1,
+        0.32,
+        0.1
+      ]
+    },
+    {
+      "id": "main.L.top",
+      "position_m": [
+        -1.1,
+        0.32,
+        0.73
+      ]
+    },
+    {
+      "id": "main.R.bottom",
+      "position_m": [
+        -1.1,
+        -0.32,
+        0.1
+      ]
+    },
+    {
+      "id": "main.R.top",
+      "position_m": [
+        -1.1,
+        -0.32,
+        0.73
+      ]
+    },
+    {
+      "id": "tail.L.bottom",
+      "position_m": [
+        -1.73,
+        0.28,
+        0.1
+      ]
+    },
+    {
+      "id": "tail.L.top",
+      "position_m": [
+        -1.73,
+        0.28,
+        0.43
+      ]
+    },
+    {
+      "id": "tail.R.bottom",
+      "position_m": [
+        -1.73,
+        -0.28,
+        0.1
+      ]
+    },
+    {
+      "id": "tail.R.top",
+      "position_m": [
+        -1.73,
+        -0.28,
+        0.43
+      ]
+    },
+    {
+      "id": "dash.L.crown",
+      "position_m": [
+        -0.32,
+        0.2,
+        0.63
+      ]
+    },
+    {
+      "id": "dash.R.crown",
+      "position_m": [
+        -0.32,
+        -0.2,
+        0.63
+      ]
+    },
+    {
+      "id": "main.L.crown",
+      "position_m": [
+        -1.1,
+        0.23,
+        0.97
+      ]
+    },
+    {
+      "id": "main.R.crown",
+      "position_m": [
+        -1.1,
+        -0.23,
+        0.97
+      ]
+    },
+    {
+      "id": "dash.L.rail",
+      "position_m": [
+        -0.32,
+        0.28,
+        0.32
+      ]
+    },
+    {
+      "id": "dash.R.rail",
+      "position_m": [
+        -0.32,
+        -0.28,
+        0.32
+      ]
+    },
+    {
+      "id": "main.L.rail",
+      "position_m": [
+        -1.1,
+        0.32,
+        0.36
+      ]
+    },
+    {
+      "id": "main.R.rail",
+      "position_m": [
+        -1.1,
+        -0.32,
+        0.36
+      ]
+    }
+  ],
+  "tubes": [
+    {
+      "id": "tube001",
+      "a": "nose.L.bottom",
+      "b": "nose.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube002",
+      "a": "nose.L.bottom",
+      "b": "nose.L.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube003",
+      "a": "nose.R.bottom",
+      "b": "nose.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube004",
+      "a": "nose.L.top",
+      "b": "nose.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube005",
+      "a": "nose.L.bottom",
+      "b": "nose.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube006",
+      "a": "dash.L.bottom",
+      "b": "dash.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube007",
+      "a": "dash.L.bottom",
+      "b": "dash.L.rail",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube008",
+      "a": "dash.L.rail",
+      "b": "dash.L.top",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube009",
+      "a": "dash.L.top",
+      "b": "dash.L.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube010",
+      "a": "dash.R.bottom",
+      "b": "dash.R.rail",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube011",
+      "a": "dash.R.rail",
+      "b": "dash.R.top",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube012",
+      "a": "dash.R.top",
+      "b": "dash.R.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube013",
+      "a": "dash.L.crown",
+      "b": "dash.R.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube014",
+      "a": "main.L.bottom",
+      "b": "main.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube015",
+      "a": "main.L.bottom",
+      "b": "main.L.rail",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube016",
+      "a": "main.L.rail",
+      "b": "main.L.top",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube017",
+      "a": "main.L.top",
+      "b": "main.L.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube018",
+      "a": "main.R.bottom",
+      "b": "main.R.rail",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube019",
+      "a": "main.R.rail",
+      "b": "main.R.top",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube020",
+      "a": "main.R.top",
+      "b": "main.R.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube021",
+      "a": "main.L.crown",
+      "b": "main.R.crown",
+      "diameter_m": 0.03
+    },
+    {
+      "id": "tube022",
+      "a": "tail.L.bottom",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube023",
+      "a": "tail.L.bottom",
+      "b": "tail.L.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube024",
+      "a": "tail.R.bottom",
+      "b": "tail.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube025",
+      "a": "tail.L.top",
+      "b": "tail.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube026",
+      "a": "tail.L.bottom",
+      "b": "tail.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube027",
+      "a": "nose.L.bottom",
+      "b": "dash.L.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube028",
+      "a": "nose.R.bottom",
+      "b": "dash.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube029",
+      "a": "nose.L.bottom",
+      "b": "dash.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube030",
+      "a": "dash.L.bottom",
+      "b": "main.L.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube031",
+      "a": "dash.R.bottom",
+      "b": "main.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube032",
+      "a": "dash.L.bottom",
+      "b": "main.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube033",
+      "a": "main.L.bottom",
+      "b": "tail.L.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube034",
+      "a": "main.R.bottom",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube035",
+      "a": "main.L.bottom",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube036",
+      "a": "nose.L.top",
+      "b": "dash.L.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube037",
+      "a": "nose.L.bottom",
+      "b": "dash.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube038",
+      "a": "dash.L.rail",
+      "b": "main.L.rail",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube039",
+      "a": "dash.L.bottom",
+      "b": "main.L.rail",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube040",
+      "a": "main.L.crown",
+      "b": "tail.L.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube041",
+      "a": "main.L.rail",
+      "b": "tail.L.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube042",
+      "a": "main.L.bottom",
+      "b": "tail.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube043",
+      "a": "nose.R.top",
+      "b": "dash.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube044",
+      "a": "nose.R.bottom",
+      "b": "dash.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube045",
+      "a": "dash.R.rail",
+      "b": "main.R.rail",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube046",
+      "a": "dash.R.bottom",
+      "b": "main.R.rail",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube047",
+      "a": "main.R.crown",
+      "b": "tail.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube048",
+      "a": "main.R.rail",
+      "b": "tail.R.top",
+      "diameter_m": 0.025
+    },
+    {
+      "id": "tube049",
+      "a": "main.R.bottom",
+      "b": "tail.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube050",
+      "a": "front.left.suspension.upper_fore_i",
+      "b": "nose.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube051",
+      "a": "front.left.suspension.upper_aft_i",
+      "b": "dash.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube052",
+      "a": "front.left.suspension.lower_fore_i",
+      "b": "nose.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube053",
+      "a": "front.left.suspension.lower_aft_i",
+      "b": "dash.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube054",
+      "a": "front.left.actuation.shock.mount",
+      "b": "dash.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube055",
+      "a": "front.left.actuation.bellcrank.pivot",
+      "b": "dash.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube056",
+      "a": "front.left.steering.rack_pickup",
+      "b": "dash.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube057",
+      "a": "front.right.suspension.upper_fore_i",
+      "b": "nose.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube058",
+      "a": "front.right.suspension.upper_aft_i",
+      "b": "dash.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube059",
+      "a": "front.right.suspension.lower_fore_i",
+      "b": "nose.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube060",
+      "a": "front.right.suspension.lower_aft_i",
+      "b": "dash.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube061",
+      "a": "front.right.actuation.shock.mount",
+      "b": "dash.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube062",
+      "a": "front.right.actuation.bellcrank.pivot",
+      "b": "dash.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube063",
+      "a": "front.right.steering.rack_pickup",
+      "b": "dash.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube064",
+      "a": "rear.left.suspension.upper_fore_i",
+      "b": "main.L.rail",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube065",
+      "a": "rear.left.suspension.upper_aft_i",
+      "b": "tail.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube066",
+      "a": "rear.left.suspension.lower_fore_i",
+      "b": "main.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube067",
+      "a": "rear.left.suspension.lower_aft_i",
+      "b": "tail.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube068",
+      "a": "rear.left.actuation.shock.mount",
+      "b": "tail.L.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube069",
+      "a": "rear.left.actuation.bellcrank.pivot",
+      "b": "tail.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube070",
+      "a": "rear.left.steering.rack_pickup",
+      "b": "tail.L.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube071",
+      "a": "rear.right.suspension.upper_fore_i",
+      "b": "main.R.rail",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube072",
+      "a": "rear.right.suspension.upper_aft_i",
+      "b": "tail.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube073",
+      "a": "rear.right.suspension.lower_fore_i",
+      "b": "main.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube074",
+      "a": "rear.right.suspension.lower_aft_i",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube075",
+      "a": "rear.right.actuation.shock.mount",
+      "b": "tail.R.top",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube076",
+      "a": "rear.right.actuation.bellcrank.pivot",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.02
+    },
+    {
+      "id": "tube077",
+      "a": "rear.right.steering.rack_pickup",
+      "b": "tail.R.bottom",
+      "diameter_m": 0.02
+    }
+  ],
+  "panels": [
+    {
+      "id": "panel001",
+      "a": "nose.L.bottom",
+      "b": "nose.R.bottom",
+      "c": "dash.R.bottom"
+    },
+    {
+      "id": "panel002",
+      "a": "nose.L.bottom",
+      "b": "dash.R.bottom",
+      "c": "dash.L.bottom"
+    },
+    {
+      "id": "panel003",
+      "a": "dash.L.bottom",
+      "b": "dash.R.bottom",
+      "c": "main.R.bottom"
+    },
+    {
+      "id": "panel004",
+      "a": "dash.L.bottom",
+      "b": "main.R.bottom",
+      "c": "main.L.bottom"
+    },
+    {
+      "id": "panel005",
+      "a": "main.L.bottom",
+      "b": "main.R.bottom",
+      "c": "tail.R.bottom"
+    },
+    {
+      "id": "panel006",
+      "a": "main.L.bottom",
+      "b": "tail.R.bottom",
+      "c": "tail.L.bottom"
+    },
+    {
+      "id": "panel007",
+      "a": "nose.L.bottom",
+      "b": "dash.L.bottom",
+      "c": "dash.L.top"
+    },
+    {
+      "id": "panel008",
+      "a": "nose.L.bottom",
+      "b": "dash.L.top",
+      "c": "nose.L.top"
+    },
+    {
+      "id": "panel009",
+      "a": "dash.L.bottom",
+      "b": "main.L.bottom",
+      "c": "main.L.rail"
+    },
+    {
+      "id": "panel010",
+      "a": "dash.L.bottom",
+      "b": "main.L.rail",
+      "c": "dash.L.rail"
+    },
+    {
+      "id": "panel011",
+      "a": "main.L.bottom",
+      "b": "tail.L.bottom",
+      "c": "tail.L.top"
+    },
+    {
+      "id": "panel012",
+      "a": "main.L.bottom",
+      "b": "tail.L.top",
+      "c": "main.L.rail"
+    },
+    {
+      "id": "panel013",
+      "a": "nose.R.bottom",
+      "b": "dash.R.bottom",
+      "c": "dash.R.top"
+    },
+    {
+      "id": "panel014",
+      "a": "nose.R.bottom",
+      "b": "dash.R.top",
+      "c": "nose.R.top"
+    },
+    {
+      "id": "panel015",
+      "a": "dash.R.bottom",
+      "b": "main.R.bottom",
+      "c": "main.R.rail"
+    },
+    {
+      "id": "panel016",
+      "a": "dash.R.bottom",
+      "b": "main.R.rail",
+      "c": "dash.R.rail"
+    },
+    {
+      "id": "panel017",
+      "a": "main.R.bottom",
+      "b": "tail.R.bottom",
+      "c": "tail.R.top"
+    },
+    {
+      "id": "panel018",
+      "a": "main.R.bottom",
+      "b": "tail.R.top",
+      "c": "main.R.rail"
+    },
+    {
+      "id": "panel019",
+      "a": "nose.L.bottom",
+      "b": "nose.R.bottom",
+      "c": "nose.R.top"
+    },
+    {
+      "id": "panel020",
+      "a": "nose.L.bottom",
+      "b": "nose.R.top",
+      "c": "nose.L.top"
+    },
+    {
+      "id": "panel021",
+      "a": "nose.L.top",
+      "b": "nose.R.top",
+      "c": "dash.R.top"
+    },
+    {
+      "id": "panel022",
+      "a": "nose.L.top",
+      "b": "dash.R.top",
+      "c": "dash.L.top"
+    }
+  ],
+  "finish": "steel",
+  "powder_color": "#2675C9"
+}

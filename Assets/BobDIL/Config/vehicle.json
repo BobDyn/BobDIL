@@ -1,0 +1,875 @@
+{
+  "schema": "bobdil.visuals.v1",
+  "source_path": "vehicle.yml",
+  "source_sha256": "0c854181d9c938fe99994d3abdb05cfc11b8cd33df7101f2264694db680e63f3",
+  "name": "EVBatInvMotDiff_DWBCStabar_DWBCStabar",
+  "points": [
+    {
+      "id": "front.left.suspension.upper_fore_i_m",
+      "position_m": [
+        0.1016,
+        0.237744,
+        0.2143252
+      ]
+    },
+    {
+      "id": "front.left.suspension.upper_aft_i_m",
+      "position_m": [
+        -0.0680974,
+        0.2356358,
+        0.215138
+      ]
+    },
+    {
+      "id": "front.left.suspension.lower_fore_i_m",
+      "position_m": [
+        0.1016,
+        0.226314,
+        0.08001
+      ]
+    },
+    {
+      "id": "front.left.suspension.lower_aft_i_m",
+      "position_m": [
+        -0.0762,
+        0.226314,
+        0.08001
+      ]
+    },
+    {
+      "id": "front.left.suspension.upper_o_m",
+      "position_m": [
+        -0.0092964,
+        0.5420106,
+        0.2679954
+      ]
+    },
+    {
+      "id": "front.left.suspension.lower_o_m",
+      "position_m": [
+        0.0029972,
+        0.562991,
+        0.1139952
+      ]
+    },
+    {
+      "id": "front.left.suspension.tie_o_m",
+      "position_m": [
+        0.0569976,
+        0.546989,
+        0.1522222
+      ]
+    },
+    {
+      "id": "front.left.suspension.wheel_center_m",
+      "position_m": [
+        0.0,
+        0.606110767456,
+        0.199898
+      ]
+    },
+    {
+      "id": "front.left.steering.rack_pickup_m",
+      "position_m": [
+        0.05715,
+        0.2260092,
+        0.1137158
+      ]
+    },
+    {
+      "id": "front.left.actuation.rod_mount_m",
+      "position_m": [
+        0.006762552642,
+        0.525610676234,
+        0.134465050856
+      ]
+    },
+    {
+      "id": "front.left.actuation.shock.mount_m",
+      "position_m": [
+        -0.020673469702,
+        0.247847085458,
+        0.561456926868
+      ]
+    },
+    {
+      "id": "front.left.actuation.bellcrank.pivot_m",
+      "position_m": [
+        -0.042144464098,
+        0.250754351932,
+        0.370010000136
+      ]
+    },
+    {
+      "id": "front.left.actuation.bellcrank.pickups_m.rod",
+      "position_m": [
+        -0.014493326106,
+        0.348410770284,
+        0.374614186762
+      ]
+    },
+    {
+      "id": "front.left.actuation.bellcrank.pickups_m.shock",
+      "position_m": [
+        -0.01102742905,
+        0.34553503283,
+        0.411259910778
+      ]
+    },
+    {
+      "id": "front.left.actuation.bellcrank.pickups_m.stabar",
+      "position_m": [
+        -0.029010173628,
+        0.2971411507,
+        0.37219698865
+      ]
+    },
+    {
+      "id": "front.left.actuation.stabar.arm_end_m",
+      "position_m": [
+        -0.03682914,
+        0.2667,
+        0.11597939
+      ]
+    },
+    {
+      "id": "front.left.actuation.stabar.bar_end_m",
+      "position_m": [
+        -0.10664664,
+        0.2667,
+        0.11811
+      ]
+    },
+    {
+      "id": "front.right.suspension.upper_fore_i_m",
+      "position_m": [
+        0.1016,
+        -0.237744,
+        0.2143252
+      ]
+    },
+    {
+      "id": "front.right.suspension.upper_aft_i_m",
+      "position_m": [
+        -0.0680974,
+        -0.2356358,
+        0.215138
+      ]
+    },
+    {
+      "id": "front.right.suspension.lower_fore_i_m",
+      "position_m": [
+        0.1016,
+        -0.226314,
+        0.08001
+      ]
+    },
+    {
+      "id": "front.right.suspension.lower_aft_i_m",
+      "position_m": [
+        -0.0762,
+        -0.226314,
+        0.08001
+      ]
+    },
+    {
+      "id": "front.right.suspension.upper_o_m",
+      "position_m": [
+        -0.0092964,
+        -0.5420106,
+        0.2679954
+      ]
+    },
+    {
+      "id": "front.right.suspension.lower_o_m",
+      "position_m": [
+        0.0029972,
+        -0.562991,
+        0.1139952
+      ]
+    },
+    {
+      "id": "front.right.suspension.tie_o_m",
+      "position_m": [
+        0.0569976,
+        -0.546989,
+        0.1522222
+      ]
+    },
+    {
+      "id": "front.right.suspension.wheel_center_m",
+      "position_m": [
+        0.0,
+        -0.606110767456,
+        0.199898
+      ]
+    },
+    {
+      "id": "front.right.steering.rack_pickup_m",
+      "position_m": [
+        0.05715,
+        -0.2260092,
+        0.1137158
+      ]
+    },
+    {
+      "id": "front.right.actuation.rod_mount_m",
+      "position_m": [
+        0.006762552642,
+        -0.525610676234,
+        0.134465050856
+      ]
+    },
+    {
+      "id": "front.right.actuation.shock.mount_m",
+      "position_m": [
+        -0.020673469702,
+        -0.247847085458,
+        0.561456926868
+      ]
+    },
+    {
+      "id": "front.right.actuation.bellcrank.pivot_m",
+      "position_m": [
+        -0.042144464098,
+        -0.250754351932,
+        0.370010000136
+      ]
+    },
+    {
+      "id": "front.right.actuation.bellcrank.pickups_m.rod",
+      "position_m": [
+        -0.014493326106,
+        -0.348410770284,
+        0.374614186762
+      ]
+    },
+    {
+      "id": "front.right.actuation.bellcrank.pickups_m.shock",
+      "position_m": [
+        -0.01102742905,
+        -0.34553503283,
+        0.411259910778
+      ]
+    },
+    {
+      "id": "front.right.actuation.bellcrank.pickups_m.stabar",
+      "position_m": [
+        -0.029010173628,
+        -0.2971411507,
+        0.37219698865
+      ]
+    },
+    {
+      "id": "front.right.actuation.stabar.arm_end_m",
+      "position_m": [
+        -0.03682914,
+        -0.2667,
+        0.11597939
+      ]
+    },
+    {
+      "id": "front.right.actuation.stabar.bar_end_m",
+      "position_m": [
+        -0.10664664,
+        -0.2667,
+        0.11811
+      ]
+    },
+    {
+      "id": "rear.left.suspension.upper_fore_i_m",
+      "position_m": [
+        -1.279144,
+        0.2972308,
+        0.2482342
+      ]
+    },
+    {
+      "id": "rear.left.suspension.upper_aft_i_m",
+      "position_m": [
+        -1.4993874,
+        0.283845,
+        0.2434336
+      ]
+    },
+    {
+      "id": "rear.left.suspension.lower_fore_i_m",
+      "position_m": [
+        -1.3142214,
+        0.283464,
+        0.086868
+      ]
+    },
+    {
+      "id": "rear.left.suspension.lower_aft_i_m",
+      "position_m": [
+        -1.4998192,
+        0.2835148,
+        0.0872236
+      ]
+    },
+    {
+      "id": "rear.left.suspension.upper_o_m",
+      "position_m": [
+        -1.5540736,
+        0.5267706,
+        0.29464
+      ]
+    },
+    {
+      "id": "rear.left.suspension.lower_o_m",
+      "position_m": [
+        -1.55448,
+        0.57658,
+        0.116078
+      ]
+    },
+    {
+      "id": "rear.left.suspension.tie_o_m",
+      "position_m": [
+        -1.45796,
+        0.5823966,
+        0.2143506
+      ]
+    },
+    {
+      "id": "rear.left.suspension.wheel_center_m",
+      "position_m": [
+        -1.5494,
+        0.60611077,
+        0.199898
+      ]
+    },
+    {
+      "id": "rear.left.steering.rack_pickup_m",
+      "position_m": [
+        -1.3763498,
+        0.2897124,
+        0.1700022
+      ]
+    },
+    {
+      "id": "rear.left.actuation.rod_mount_m",
+      "position_m": [
+        -1.53509479,
+        0.50330883,
+        0.26648017
+      ]
+    },
+    {
+      "id": "rear.left.actuation.shock.mount_m",
+      "position_m": [
+        -1.50192144,
+        0.28884688,
+        0.36889916
+      ]
+    },
+    {
+      "id": "rear.left.actuation.bellcrank.pivot_m",
+      "position_m": [
+        -1.39886851,
+        0.29230126,
+        0.1016
+      ]
+    },
+    {
+      "id": "rear.left.actuation.bellcrank.pickups_m.rod",
+      "position_m": [
+        -1.41267566,
+        0.35197317,
+        0.08484064
+      ]
+    },
+    {
+      "id": "rear.left.actuation.bellcrank.pickups_m.shock",
+      "position_m": [
+        -1.43801295,
+        0.36137285,
+        0.14160048
+      ]
+    },
+    {
+      "id": "rear.left.actuation.bellcrank.pickups_m.stabar",
+      "position_m": [
+        -1.41346984,
+        0.31057564,
+        0.12306883
+      ]
+    },
+    {
+      "id": "rear.left.actuation.stabar.arm_end_m",
+      "position_m": [
+        -1.43001283,
+        0.3032125,
+        0.4054766
+      ]
+    },
+    {
+      "id": "rear.left.actuation.stabar.bar_end_m",
+      "position_m": [
+        -1.3925183,
+        0.3032125,
+        0.41224196
+      ]
+    },
+    {
+      "id": "rear.right.suspension.upper_fore_i_m",
+      "position_m": [
+        -1.279144,
+        -0.2972308,
+        0.2482342
+      ]
+    },
+    {
+      "id": "rear.right.suspension.upper_aft_i_m",
+      "position_m": [
+        -1.4993874,
+        -0.283845,
+        0.2434336
+      ]
+    },
+    {
+      "id": "rear.right.suspension.lower_fore_i_m",
+      "position_m": [
+        -1.3142214,
+        -0.283464,
+        0.086868
+      ]
+    },
+    {
+      "id": "rear.right.suspension.lower_aft_i_m",
+      "position_m": [
+        -1.4998192,
+        -0.2835148,
+        0.0872236
+      ]
+    },
+    {
+      "id": "rear.right.suspension.upper_o_m",
+      "position_m": [
+        -1.5540736,
+        -0.5267706,
+        0.29464
+      ]
+    },
+    {
+      "id": "rear.right.suspension.lower_o_m",
+      "position_m": [
+        -1.55448,
+        -0.57658,
+        0.116078
+      ]
+    },
+    {
+      "id": "rear.right.suspension.tie_o_m",
+      "position_m": [
+        -1.45796,
+        -0.5823966,
+        0.2143506
+      ]
+    },
+    {
+      "id": "rear.right.suspension.wheel_center_m",
+      "position_m": [
+        -1.5494,
+        -0.60611077,
+        0.199898
+      ]
+    },
+    {
+      "id": "rear.right.steering.rack_pickup_m",
+      "position_m": [
+        -1.3763498,
+        -0.2897124,
+        0.1700022
+      ]
+    },
+    {
+      "id": "rear.right.actuation.rod_mount_m",
+      "position_m": [
+        -1.53509479,
+        -0.50330883,
+        0.26648017
+      ]
+    },
+    {
+      "id": "rear.right.actuation.shock.mount_m",
+      "position_m": [
+        -1.50192144,
+        -0.28884688,
+        0.36889916
+      ]
+    },
+    {
+      "id": "rear.right.actuation.bellcrank.pivot_m",
+      "position_m": [
+        -1.39886851,
+        -0.29230126,
+        0.1016
+      ]
+    },
+    {
+      "id": "rear.right.actuation.bellcrank.pickups_m.rod",
+      "position_m": [
+        -1.41267566,
+        -0.35197317,
+        0.08484064
+      ]
+    },
+    {
+      "id": "rear.right.actuation.bellcrank.pickups_m.shock",
+      "position_m": [
+        -1.43801295,
+        -0.36137285,
+        0.14160048
+      ]
+    },
+    {
+      "id": "rear.right.actuation.bellcrank.pickups_m.stabar",
+      "position_m": [
+        -1.41346984,
+        -0.31057564,
+        0.12306883
+      ]
+    },
+    {
+      "id": "rear.right.actuation.stabar.arm_end_m",
+      "position_m": [
+        -1.43001283,
+        -0.3032125,
+        0.4054766
+      ]
+    },
+    {
+      "id": "rear.right.actuation.stabar.bar_end_m",
+      "position_m": [
+        -1.3925183,
+        -0.3032125,
+        0.41224196
+      ]
+    }
+  ],
+  "links": [
+    {
+      "a": "front.left.suspension.upper_fore_i_m",
+      "b": "front.left.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.suspension.upper_aft_i_m",
+      "b": "front.left.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.suspension.lower_fore_i_m",
+      "b": "front.left.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.suspension.lower_aft_i_m",
+      "b": "front.left.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.suspension.upper_o_m",
+      "b": "front.left.suspension.lower_o_m",
+      "style": "upright"
+    },
+    {
+      "a": "front.left.steering.rack_pickup_m",
+      "b": "front.left.suspension.tie_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.actuation.rod_mount_m",
+      "b": "front.left.actuation.bellcrank.pickups_m.rod",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.actuation.bellcrank.pivot_m",
+      "b": "front.left.actuation.bellcrank.pickups_m.rod",
+      "style": "upright"
+    },
+    {
+      "a": "front.left.actuation.bellcrank.pivot_m",
+      "b": "front.left.actuation.bellcrank.pickups_m.shock",
+      "style": "upright"
+    },
+    {
+      "a": "front.left.actuation.bellcrank.pivot_m",
+      "b": "front.left.actuation.bellcrank.pickups_m.stabar",
+      "style": "upright"
+    },
+    {
+      "a": "front.left.actuation.shock.mount_m",
+      "b": "front.left.actuation.bellcrank.pickups_m.shock",
+      "style": "shock"
+    },
+    {
+      "a": "front.left.actuation.bellcrank.pickups_m.stabar",
+      "b": "front.left.actuation.stabar.arm_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.actuation.stabar.arm_end_m",
+      "b": "front.left.actuation.stabar.bar_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.suspension.upper_fore_i_m",
+      "b": "front.right.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.suspension.upper_aft_i_m",
+      "b": "front.right.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.suspension.lower_fore_i_m",
+      "b": "front.right.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.suspension.lower_aft_i_m",
+      "b": "front.right.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.suspension.upper_o_m",
+      "b": "front.right.suspension.lower_o_m",
+      "style": "upright"
+    },
+    {
+      "a": "front.right.steering.rack_pickup_m",
+      "b": "front.right.suspension.tie_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.actuation.rod_mount_m",
+      "b": "front.right.actuation.bellcrank.pickups_m.rod",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.actuation.bellcrank.pivot_m",
+      "b": "front.right.actuation.bellcrank.pickups_m.rod",
+      "style": "upright"
+    },
+    {
+      "a": "front.right.actuation.bellcrank.pivot_m",
+      "b": "front.right.actuation.bellcrank.pickups_m.shock",
+      "style": "upright"
+    },
+    {
+      "a": "front.right.actuation.bellcrank.pivot_m",
+      "b": "front.right.actuation.bellcrank.pickups_m.stabar",
+      "style": "upright"
+    },
+    {
+      "a": "front.right.actuation.shock.mount_m",
+      "b": "front.right.actuation.bellcrank.pickups_m.shock",
+      "style": "shock"
+    },
+    {
+      "a": "front.right.actuation.bellcrank.pickups_m.stabar",
+      "b": "front.right.actuation.stabar.arm_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.right.actuation.stabar.arm_end_m",
+      "b": "front.right.actuation.stabar.bar_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "front.left.actuation.stabar.bar_end_m",
+      "b": "front.right.actuation.stabar.bar_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.suspension.upper_fore_i_m",
+      "b": "rear.left.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.suspension.upper_aft_i_m",
+      "b": "rear.left.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.suspension.lower_fore_i_m",
+      "b": "rear.left.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.suspension.lower_aft_i_m",
+      "b": "rear.left.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.suspension.upper_o_m",
+      "b": "rear.left.suspension.lower_o_m",
+      "style": "upright"
+    },
+    {
+      "a": "rear.left.steering.rack_pickup_m",
+      "b": "rear.left.suspension.tie_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.actuation.rod_mount_m",
+      "b": "rear.left.actuation.bellcrank.pickups_m.rod",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.actuation.bellcrank.pivot_m",
+      "b": "rear.left.actuation.bellcrank.pickups_m.rod",
+      "style": "upright"
+    },
+    {
+      "a": "rear.left.actuation.bellcrank.pivot_m",
+      "b": "rear.left.actuation.bellcrank.pickups_m.shock",
+      "style": "upright"
+    },
+    {
+      "a": "rear.left.actuation.bellcrank.pivot_m",
+      "b": "rear.left.actuation.bellcrank.pickups_m.stabar",
+      "style": "upright"
+    },
+    {
+      "a": "rear.left.actuation.shock.mount_m",
+      "b": "rear.left.actuation.bellcrank.pickups_m.shock",
+      "style": "shock"
+    },
+    {
+      "a": "rear.left.actuation.bellcrank.pickups_m.stabar",
+      "b": "rear.left.actuation.stabar.arm_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.actuation.stabar.arm_end_m",
+      "b": "rear.left.actuation.stabar.bar_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.suspension.upper_fore_i_m",
+      "b": "rear.right.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.suspension.upper_aft_i_m",
+      "b": "rear.right.suspension.upper_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.suspension.lower_fore_i_m",
+      "b": "rear.right.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.suspension.lower_aft_i_m",
+      "b": "rear.right.suspension.lower_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.suspension.upper_o_m",
+      "b": "rear.right.suspension.lower_o_m",
+      "style": "upright"
+    },
+    {
+      "a": "rear.right.steering.rack_pickup_m",
+      "b": "rear.right.suspension.tie_o_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.actuation.rod_mount_m",
+      "b": "rear.right.actuation.bellcrank.pickups_m.rod",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.actuation.bellcrank.pivot_m",
+      "b": "rear.right.actuation.bellcrank.pickups_m.rod",
+      "style": "upright"
+    },
+    {
+      "a": "rear.right.actuation.bellcrank.pivot_m",
+      "b": "rear.right.actuation.bellcrank.pickups_m.shock",
+      "style": "upright"
+    },
+    {
+      "a": "rear.right.actuation.bellcrank.pivot_m",
+      "b": "rear.right.actuation.bellcrank.pickups_m.stabar",
+      "style": "upright"
+    },
+    {
+      "a": "rear.right.actuation.shock.mount_m",
+      "b": "rear.right.actuation.bellcrank.pickups_m.shock",
+      "style": "shock"
+    },
+    {
+      "a": "rear.right.actuation.bellcrank.pickups_m.stabar",
+      "b": "rear.right.actuation.stabar.arm_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.right.actuation.stabar.arm_end_m",
+      "b": "rear.right.actuation.stabar.bar_end_m",
+      "style": "arm"
+    },
+    {
+      "a": "rear.left.actuation.stabar.bar_end_m",
+      "b": "rear.right.actuation.stabar.bar_end_m",
+      "style": "arm"
+    }
+  ],
+  "wheels": [
+    {
+      "center": "front.left.suspension.wheel_center_m",
+      "radius_m": 0.2045,
+      "rim_radius_m": 0.1278125,
+      "width_m": 0.17893749999999997,
+      "side": 1,
+      "section_width_m": 0.21293562499999996,
+      "tread_width_m": 0.18537924999999997,
+      "toe_deg": 0.0,
+      "camber_deg": 0.0
+    },
+    {
+      "center": "front.right.suspension.wheel_center_m",
+      "radius_m": 0.2045,
+      "rim_radius_m": 0.1278125,
+      "width_m": 0.17893749999999997,
+      "side": -1,
+      "section_width_m": 0.21293562499999996,
+      "tread_width_m": 0.18537924999999997,
+      "toe_deg": 0.0,
+      "camber_deg": 0.0
+    },
+    {
+      "center": "rear.left.suspension.wheel_center_m",
+      "radius_m": 0.2045,
+      "rim_radius_m": 0.1278125,
+      "width_m": 0.17893749999999997,
+      "side": 1,
+      "section_width_m": 0.21293562499999996,
+      "tread_width_m": 0.18537924999999997,
+      "toe_deg": 0.0,
+      "camber_deg": 0.0
+    },
+    {
+      "center": "rear.right.suspension.wheel_center_m",
+      "radius_m": 0.2045,
+      "rim_radius_m": 0.1278125,
+      "width_m": 0.17893749999999997,
+      "side": -1,
+      "section_width_m": 0.21293562499999996,
+      "tread_width_m": 0.18537924999999997,
+      "toe_deg": 0.0,
+      "camber_deg": 0.0
+    }
+  ],
+  "preview_origin_m": [
+    -0.7747,
+    0,
+    0.3
+  ]
+}
