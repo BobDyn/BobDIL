@@ -8,7 +8,7 @@ NATIVE_BUILD := build/native
 # out the BobSim commit that ci.yml pins. A clone at another commit can fail.
 BOBSIM_ROOT ?= ../BobSim
 
-.PHONY: help native test-native check-tools test-tools ci clean clean-unity
+.PHONY: help native test-native check-tools test-tools ci clean
 
 help:
 	@printf '%s\n' \
@@ -21,8 +21,7 @@ help:
 		'                     BOBSIM_ROOT=../BobSim by default' \
 		'  make ci            test-native, check-tools and test-tools' \
 		'' \
-		'  make clean         Remove build/ (native, player and check output) and Python caches' \
-		'  make clean-unity   Remove the Unity caches. Unity imports every asset again on next open'
+		'  make clean         Remove everything generated: build/, the Unity caches and Python caches'
 
 native:
 	cmake -S native -B $(NATIVE_BUILD) -DCMAKE_BUILD_TYPE=Release
@@ -44,14 +43,9 @@ test-tools:
 
 ci: test-native check-tools test-tools
 
-# build/ holds only generated output, the Unity player build included. The
-# plugin that `cmake --install` copies under Assets/Plugins stays, so the
-# Unity project still opens.
-clean:
-	rm -rf build .pytest_cache
-	find tools tests -name __pycache__ -type d -prune -exec rm -rf {} +
-
-# Unity makes these again, but a full import of the project takes minutes.
+# Unity makes its caches again on the next open, but the import takes minutes.
+# The plugin under Assets/Plugins stays, so the project still opens.
 # UserSettings stays, because it holds your editor layout.
-clean-unity:
-	rm -rf Library Temp Logs Obj obj
+clean:
+	rm -rf build .pytest_cache Library Temp Logs Obj obj
+	find tools tests -name __pycache__ -type d -prune -exec rm -rf {} +
