@@ -4,6 +4,10 @@ BobDIL is the Unity driver-in-the-loop application for BobDyn. It consumes drive
 
 Linux x86-64 is the initial target. Vehicle binaries, user garages and driving logs stay local.
 
+## Checks
+
+`make ci` runs the same checks as CI: the native build and its boundary tests, the script checks and the importer, campus and replay tests. `make help` lists each target. The importer tests read a BobSim clone at `BOBSIM_ROOT` (`../BobSim` by default). CI pins the BobSim commit in `.github/workflows/ci.yml`. `make clean` removes `build/`, the Unity caches and the Python caches.
+
 ## Native host
 
 The host loads a trusted Linux FMU in process. Model binaries run with the permissions of the application. The import checks validate the archive layout and FMI contract.
