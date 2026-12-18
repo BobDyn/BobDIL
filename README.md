@@ -24,11 +24,16 @@ The tests build fixture libraries for held inputs and interpolated commands. The
 
 The 2019 Michigan endurance route has a paired-gate import and a separate SAE drawing import. The latter preserves 414 upright cones, 113 pointers, a timing stripe and an independent guide for measuring progress. The drawing approximates the event layout. The commissioning tests use the public BobSim example and track.
 
+The [June 2022 drawing](https://www.fsaeonline.com/CompResources/2022/1eed5fd6-ae07-4aac-a9e2-58358188140d/2022-Endurance-vPost.pdf) provides 383 upright cones, 58 pointers and a 1,048.84 m progress guide. Six annotated slalom intervals determine the scale. Both courses appear in the driving menu. Each map represents the published drawing, with possible differences from placement on event day.
+
+The importer uses Poppler’s `pdftocairo` and checks the original PDF digest, symbol counts and timing direction. Each output directory receives a marker map, `cones.csv` and `other-marks.csv`. The 2019 command also remains available as `tools/import_michigan_2019.py`.
+
 ```sh
 python -m pip install numpy scipy PyYAML
 BOBSIM_ROOT=../BobSim python -m unittest discover -s tests -p 'test_*_import.py'
 python tools/import_track.py --help
-python tools/import_michigan_2019.py --help
+python tools/import_michigan.py --year 2019 plan-2019.pdf --output build/2019
+python tools/import_michigan.py --year 2022 plan-2022.pdf --output build/2022
 python tools/import_visuals.py --help
 ```
 

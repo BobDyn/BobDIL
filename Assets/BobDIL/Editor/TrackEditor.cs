@@ -85,8 +85,10 @@ namespace BobDIL.Editor
             if(string.IsNullOrEmpty(python)) return;
             EditorPrefs.SetString("BobDIL.TrackSource",root); EditorPrefs.SetString("BobDIL.TrackPython",python);
         }
-        [MenuItem("BobDIL/Courses/Parking Lot (Michigan Cones)")]
+        [MenuItem("BobDIL/Courses/Michigan 2019 (SAE plan)")]
         static void Michigan() { Select(AssetDatabase.LoadAssetAtPath<TextAsset>(DefaultMap)); }
+        [MenuItem("BobDIL/Courses/Michigan 2022 (SAE plan)")]
+        static void Michigan2022() { Select(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/BobDIL/Config/Tracks/michigan-2022-sae.json")); }
         [MenuItem("BobDIL/Courses/Speedway Campus Loop")]
         public static void Speedway() { Select(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/BobDIL/Config/Tracks/speedway-campus.json")); }
         [MenuItem("BobDIL/Courses/Club Circuit")]

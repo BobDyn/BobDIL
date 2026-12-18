@@ -61,21 +61,37 @@ class TrackImportTests(unittest.TestCase):
         rows=self.rows.copy(); rows[4,2:]=rows[4,:2]
         with self.assertRaises(ValueError): self.write(rows)
 
-    def test_michigan_sae_plan(self):
-        asset = ROOT / 'Assets/BobDIL/Config/Tracks/michigan-2019-sae.json'
-        plan = json.loads(asset.read_text())
-        self.assertEqual(plan['schema'], 'bobdil.markers.v1')
-        self.assertNotIn('cones1', plan)
-        self.assertEqual(len(plan['markers']), 527)
-        self.assertEqual(sum(m['pointer'] for m in plan['markers']), 113)
-        axes = np.array([[m['axis']['x'], m['axis']['y']] for m in plan['markers']])
-        np.testing.assert_allclose(np.linalg.norm(axes, axis=1), 1, atol=1e-6)
-        guide = np.array([[point['x'], point['y']] for point in plan['guide']])
-        np.testing.assert_allclose(guide[0], 0, atol=1e-6)
-        self.assertGreater(guide[1, 0], 0)
-        distances = np.linalg.norm(np.roll(guide, -1, axis=0) - guide, axis=1)
-        self.assertGreater(distances.min(), 0.01)
-        self.assertAlmostEqual(distances.sum(), 2028.55, delta=0.1)
+    def test_michigan_sae_plans(self):
+        from tools.import_michigan import PLANS
+        for year, count, pointers, length in [(2019, 527, 113, 2028.55), (2022, 441, 58, 1048.84)]:
+            with self.subTest(year=year):
+                asset = ROOT / f'Assets/BobDIL/Config/Tracks/michigan-{year}-sae.json'
+                plan = json.loads(asset.read_text())
+                self.assertEqual(plan['schema'], 'bobdil.markers.v1')
+                self.assertEqual(plan['source_sha256'], PLANS[year]['sha'])
+                self.assertEqual(plan['source_path'], PLANS[year]['source'])
+                self.assertNotIn('cones1', plan)
+                self.assertEqual(len(plan['markers']), count)
+                self.assertEqual(sum(m['pointer'] for m in plan['markers']), pointers)
+                axes = np.array([[m['axis']['x'], m['axis']['y']] for m in plan['markers']])
+                np.testing.assert_allclose(np.linalg.norm(axes, axis=1), 1, atol=1e-6)
+                guide = np.array([[point['x'], point['y']] for point in plan['guide']])
+                np.testing.assert_allclose(guide[0], 0, atol=1e-6)
+                timing = np.array([[v['x'], v['y']] for v in plan['timing']])
+                dx, dy = timing[1] - timing[0]
+                self.assertGreater(guide[1] @ [-dy, dx], 0)
+                self.assertLess(timing[0] @ timing[1], 0)
+                distances = np.linalg.norm(np.roll(guide, -1, axis=0) - guide, axis=1)
+                self.assertGreater(distances.min(), 0.01)
+                self.assertAlmostEqual(distances.sum(), length, delta=0.1)
+
+    def test_michigan_import_rejects_unknown_plan_before_conversion(self):
+        from tools.import_michigan import extract
+        self.path.write_bytes(b'unrecognized')
+        for year in (2019, 2022):
+            with self.assertRaisesRegex(ValueError, str(year)):
+                extract(self.path, self.path.parent / "out", year)
+        self.assertFalse((self.path.parent / "out").exists())
 
     def test_michigan_matches_source_scale_and_cones(self):
         result=importer.bake(BOBSIM/'simulations/lap/tracks/endurance_michigan_2019.csv', BOBSIM)
