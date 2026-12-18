@@ -71,13 +71,13 @@ python tools/create_campus_elevation.py
 
 ## Michigan lap playback
 
-The BobSim Michigan flying lap study produces a timed trace, commands and a clearance report. The exporter checks the clean result and the hashes of the course, trace, telemetry and FMU. It reads MF5.2 start values from the matching archive to estimate tire force peaks. NumPy and SciPy are required.
+The BobSim Michigan study records a continuous approach and one or more timed laps. Every timed lap must pass clearance and marker checks. The study exports the fastest lap by default, with `--lap 2` selecting the second lap. The exporter checks the clean result and the hashes of the course, trace, telemetry and FMU. It reads MF5.2 start values from the matching archive to estimate tire force peaks. NumPy and SciPy are required.
 
 ```sh
 python tools/export_replay.py ../BobSim/Build/lap ../BobSim/Build/driving/LiteDirect.fmu
 build/practice-player/BobDIL.x86_64 -recordedLap ../BobSim/Build/lap/lap.bin
 ```
 
-The player interpolates the recorded poses and forces at display time. Space pauses, the arrow keys seek five seconds, R restarts, C changes cameras and Escape exits. Adding `-batchmode -nographics -verifyLap` checks the course bounds, direction, timing and seven intermediate gates, then exits. The local `replay.html` viewer in the study directory includes a scrubber, map, plots and links to the CSV files.
+The player loads the matching course from the header and interpolates the recorded poses and forces at display time. Space pauses, the arrow keys seek five seconds, R restarts, C changes cameras and Escape exits. Adding `-batchmode -nographics -verifyLap` checks the course bounds, direction, timing and seven intermediate gates, then exits. The local `replay.html` viewer in the study directory includes a scrubber, map, plots and links to the CSV files.
 
-The recording begins with a little-endian identifier (2019120), 32-bit frame count and two doubles for the offset to the timing stripe and elapsed seconds. Each 120 Hz sample has 44 single-precision values in the order read by `LapPlayback.cs`. Generated recordings and vehicle files stay local.
+The recording begins with a little-endian identifier (2019120 for 2019 and 2022120 for 2022), 32-bit frame count and two doubles for the offset to the timing stripe and elapsed seconds. Each 120 Hz sample has 44 single-precision values in the order read by `LapPlayback.cs`. The local `replay.json` records the year, lap number, duration and SHA-256 digests of the recording and timing report. Generated recordings and vehicle files stay local.

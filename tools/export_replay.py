@@ -17,6 +17,16 @@ COURSE = (
 )
 
 
+COURSES = {2019: COURSE, 2022: COURSE.with_name("michigan-2022-sae.json")}
+
+
+def course_year(result):
+    for year, course in COURSES.items():
+        if hashlib.sha256(course.read_bytes()).hexdigest() == result["course_sha256"]:
+            return year
+    raise ValueError("Wrong course for the recorded lap")
+
+
 def dot(a, b):
     return (a * b).sum(-1)
 
@@ -60,12 +70,20 @@ def peaks(loads, archive):
     ]
 
 
-def packet(frames, start, duration):
+def packet(frames, start, duration, year=2019):
     """Little endian header followed by 44 floats per frame at 120 Hz."""
-    if frames.ndim != 2 or frames.shape[1] != 44 or not np.isfinite(frames).all():
+    if year not in COURSES:
+        raise ValueError("Unknown recording course")
+    if (
+        frames.ndim != 2
+        or frames.shape[1] != 44
+        or not np.isfinite(frames).all()
+        or np.any(abs(frames) > np.finfo(np.float32).max)
+    ):
         raise ValueError("Expected 44 finite fields per frame")
     if not (
-        0 <= start < 1 / 120 + 1.0e-9
+        2 <= len(frames) <= 120 * 600
+        and 0 <= start < 1 / 120 + 1.0e-9
         and 0 < duration
         and len(frames) - 2 - 1.0e-6
         <= (duration + start) * 120
@@ -73,7 +91,7 @@ def packet(frames, start, duration):
     ):
         raise ValueError("Invalid timing bounds")
     return (
-        struct.pack("<iidd", 2019120, len(frames), start, duration)
+        struct.pack("<iidd", year * 1000 + 120, len(frames), start, duration)
         + frames.astype("<f4").tobytes()
     )
 
@@ -82,8 +100,8 @@ def validate(study, archive):
     result = json.loads((study / "timing.json").read_text())
     if result.get("clean") is not True:
         raise ValueError("Expected a clean timed lap")
+    course_year(result)
     for field, path in [
-        ("course", COURSE),
         ("trace", study / "lap.npz"),
         ("fmu", archive),
         ("telemetry", study / "telemetry.csv"),
@@ -93,8 +111,32 @@ def validate(study, archive):
     return result
 
 
+def interval(times, result):
+    """Locate the selected lap in the original continuous recording."""
+    lap = result.get("lap", 1)
+    if (
+        times.ndim != 1
+        or not np.isfinite(times).all()
+        or np.any(np.diff(times) <= 0)
+        or type(lap) is not int
+        or not 1 <= lap < len(times)
+    ):
+        raise ValueError("Invalid lap selection or timing crossings")
+    if "laps" in result or len(times) > 2:
+        laps = result.get("laps", [])
+        if len(laps) != len(times) - 1 or any(
+            item.get("clean") is not True
+            or not np.isclose(item["lap_s"], seconds, rtol=0, atol=1e-8)
+            for item, seconds in zip(laps, np.diff(times))
+        ):
+            raise ValueError("Incomplete or unclean stint")
+        if any(result.get(k) != v for k, v in laps[lap - 1].items()):
+            raise ValueError("Selected lap does not match the telemetry summary")
+    return times[lap - 1 : lap + 1]
+
+
 def frames_for(z, archive, result):
-    crosses = z["cross"]
+    crosses = interval(z["cross"], result)
     i, j = int(np.floor(crosses[0] * 120)), int(np.ceil(crosses[1] * 120))
     start = crosses[0] - i / 120
     duration = float(np.diff(crosses)[0])
@@ -104,6 +146,9 @@ def frames_for(z, archive, result):
     u = z["commands"][i - 1 : j]
     if (
         i < 1
+        or j >= len(full)
+        or len(u) != len(r)
+        or not np.isfinite(result["lap_s"])
         or len(r) != result["frames"]
         or abs(duration - result["lap_s"]) > 1.0e-8
         or not np.isfinite(r).all()
@@ -154,11 +199,12 @@ def frames_for(z, archive, result):
         -u[:, 2] / (np.pi / 2),
     ].astype("<f4")
 
-    return packet(frames, start, duration)
+    return packet(frames, start, duration, course_year(result))
 
 
 def dashboard(study, s):
-    course = json.loads(COURSE.read_text())
+    year = course_year(s)
+    course = json.loads(COURSES[year].read_text())
     cones = [[m["position"]["x"], m["position"]["y"]] for m in course["markers"]]
     timing = [[p["x"], p["y"]] for p in course["timing"]]
     a = np.loadtxt(study / "telemetry.csv", delimiter=",", skiprows=1)
@@ -179,6 +225,8 @@ def dashboard(study, s):
     rows = np.array([np.interp(time, a[:, 0], v) for v in values.T]).T
     html = Path(__file__).with_name("replay.html").read_text()
     for k, v in dict(
+        COURSEYEAR=year,
+        LAPNUMBER=s.get("lap", 1),
         LAPTIME=f"{int(lap // 60)}:{lap % 60:06.3f}",
         KILOMETRES=f"{s['path_m'] / 1000:.3f}",
         MAXSPEED=f"{s['max_kmh']:.1f}",
@@ -209,6 +257,16 @@ def export(study, archive):
         blob = frames_for(z, archive, result)
     dashboard(study, result)
     (study / "lap.bin").write_bytes(blob)
+    manifest = {
+        "year": course_year(result),
+        "lap": result.get("lap", 1),
+        "lap_s": result["lap_s"],
+        "recording_sha256": hashlib.sha256(blob).hexdigest(),
+        "timing_sha256": hashlib.sha256(
+            (study / "timing.json").read_bytes()
+        ).hexdigest(),
+    }
+    (study / "replay.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":

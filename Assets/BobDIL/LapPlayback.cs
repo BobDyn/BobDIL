@@ -16,17 +16,26 @@ namespace BobDIL
 
         void OpenLap(string file,bool check)
         {
-            if(track.Config?.IndependentMarkers!=true || track.coneMap.name!="michigan-2019-sae")
-                throw new InvalidDataException("Replay requires the Michigan SAE plan.");
             using(var reader=new BinaryReader(File.OpenRead(file)))
             {
-                if(reader.ReadInt32()!=2019120) throw new InvalidDataException("Unknown recording.");
+                string courseName=reader.ReadInt32() switch
+                {
+                    2019120 => "michigan-2019-sae",
+                    2022120 => "michigan-2022-sae",
+                    _ => throw new InvalidDataException("Unknown recording.")
+                };
                 int count=reader.ReadInt32();
                 replayStart=reader.ReadDouble();
                 ReplayDuration=reader.ReadDouble();
-                if(count<2 || count>120*600 || replayStart<0 || ReplayDuration<=0 ||
+                if(count<2 || count>120*600 || replayStart<0 || replayStart>1.0/120+1e-9 || ReplayDuration<=0 ||
+                    (replayStart+ReplayDuration)*120<count-2-.001 ||
                     !((replayStart+ReplayDuration)*120<=count-1+.001) || reader.BaseStream.Length!=24L+count*44L*4)
                     throw new InvalidDataException("Invalid replay length.");
+                var map=Catalog?.courses==null ? null :
+                    Array.Find(Catalog.courses,c=>c!=null && c.name==courseName);
+                if(map!=null) SelectCourse(map);
+                if(track.Config?.IndependentMarkers!=true || track.coneMap?.name!=courseName)
+                    throw new InvalidDataException("Missing replay course "+courseName);
                 float F() { float value=reader.ReadSingle(); if(!ConfigGeometry.Finite(value)) throw new InvalidDataException("Non-finite sample."); return value; }
                 Vector3 V()=>new Vector3(F(),F(),F());
                 Vector4 Q()=>new Vector4(F(),F(),F(),F());
@@ -63,7 +72,7 @@ namespace BobDIL
                     previousProgress=progress;
                 }
                 if(gates!=7 || previousProgress<.999f) throw new Exception("Incomplete lap");
-                Debug.Log($"Verified {lapFrames.Length} frames, {gates} intermediate gates, {maxOffset:F3} m max lateral offset, {ReplayDuration:F5} s.");
+                Debug.Log($"Verified {track.coneMap.name} with {lapFrames.Length} frames, {gates} intermediate gates, {maxOffset:F3} m max lateral offset, {ReplayDuration:F5} s.");
             }
             MainMenu=false; Paused=false; Ready=false; modelReady=true; Message=null;
             view.menuPreview=false;view.SetMode(DrivingView.Chase);

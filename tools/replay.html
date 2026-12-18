@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>BobDIL • Michigan 2019 lap</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>BobDIL • Michigan COURSEYEAR lap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box}body{background:#f4f5f6;color:#16232e;margin:0;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1240px;padding:24px;margin:auto}
@@ -11,7 +11,7 @@ aside div b{font-size:17px}p{line-height:1.55;color:#54626b;margin:9px 0 15px;fo
 </style>
 <main>
 <small>BOBDIL &nbsp; / &nbsp; BOBLIB LITE &nbsp; / &nbsp; 120 HZ</small>
-<header><h1>BobDIL &nbsp;·&nbsp; Michigan endurance</h1><strong style="color:#0e6c7b">2019 SAE plan &nbsp; / &nbsp; Flying lap</strong></header>
+<header><h1>BobDIL &nbsp;·&nbsp; Michigan endurance</h1><strong style="color:#0e6c7b">COURSEYEAR SAE plan &nbsp; / &nbsp; Flying lap LAPNUMBER</strong></header>
 <div class="stats"><label>Lap <b>LAPTIME</b></label><label>Distance <b>KILOMETRES km</b></label><label>Peak speed <b>MAXSPEED km/h</b></label><label>Peak handwheel <b>LOCKDEG°</b></label></div>
 <article><section><canvas id="map"></canvas>
 <div class="controls"><button id="play">Play</button><input type="range" id="slider" value="0" min="0" max="ENDINDEX" aria-label="Physics sample"><b id="pos"></b></div>
@@ -19,7 +19,7 @@ aside div b{font-size:17px}p{line-height:1.55;color:#54626b;margin:9px 0 15px;fo
 </section><aside id="values"></aside></article>
 <canvas id="plots"></canvas>
 <h2>BobDIL · BobLib LiteDirect</h2>
-<p>The simulated driver follows a minimum-curvature line through the 2019 Michigan SAE plan. The clock runs between two crossings of the timing stripe. The map shows the recorded path, with cooler colors at lower speeds and warmer colors at higher speeds. Clicking the course or a trace seeks to that point.</p>
+<p>The simulated driver follows a minimum-curvature line through the COURSEYEAR Michigan SAE plan. The clock runs between two crossings of the timing stripe. The map shows the recorded path, with cooler colors at lower speeds and warmer colors at higher speeds. Clicking the course or a trace seeks to that point.</p>
 <p>Positive steering angles turn left. Clearance estimates use rectangular body and tire footprints against circular markers, with the readout capped at 5 m. The SAE plan approximates the course layout on event day.</p>
 <p><a href="telemetry.csv">Telemetry CSV</a> &nbsp; · &nbsp; <a href="commands.csv">Driver commands including run-in</a></p>
 </main>
@@ -28,19 +28,26 @@ const data=DATAHERE,rows=data.v, $=s=>document.getElementById(s), slider=$('slid
 const fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0');
 const graphs=[['Speed','km/h',0,110,[5]],['Pedals','% ',0,100,[6,7]],['Handwheel','deg',-90,90,[8]],['Steering torque','Nm',-50,50,[9]],['Tire loads','N',0,1750,[12,13,14,15]]];
 const colors=['#096b80','#db6437','#57865b','#8e5ba3'];
-let bg, traces, factor, px,py, gx,gy,run=false,clock;
+const extent=points=>[Math.min(...points),Math.max(...points)];
+const [xmin,xmax]=extent(data.cones.map(c=>c[0]));
+const [ymin,ymax]=extent(data.cones.map(c=>c[1]));
+const duration=rows[rows.length-1][0];
+let bg, traces, px,py, gx,gy,run=false,clock;
 function canvas(el){const e=document.createElement('canvas');e.width=el.width=Math.round(el.clientWidth*2);e.height=el.height=Math.round(el.clientHeight*2);let ctx=e.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,e.width,e.height);return ctx}
 function draw(){
  let m=canvas(map),w=map.width,h=map.height;bg=m.canvas;
- factor=Math.min((w-66)/650,(h-82)/267);px=v=>map.width/2+(v-19)*factor;py=v=>map.height/2-(v+110)*factor;
+ const factor=Math.min((w-66)/(xmax-xmin),(h-66)/(ymax-ymin));
+ px=v=>map.width/2+(v-(xmin+xmax)/2)*factor;
+ py=v=>map.height/2-(v-(ymin+ymax)/2)*factor;
  m.fillStyle='#84959f';for(let cone of data.cones){m.beginPath();m.arc(px(cone[0]),py(cone[1]),2.2,0,7);m.fill()}
  m.lineWidth=6;m.strokeStyle='#0d3045';m.beginPath();for(let v of data.stripe)m.lineTo(px(v[0]),py(v[1]));m.stroke();
  m.lineWidth=4; m.lineCap='round';
- for(let j=1;j<rows.length;j+=3){let v=rows[j],q=rows[Math.min(rows.length-1,j+3)];m.beginPath();m.moveTo(px(v[2]),py(v[3]));m.lineTo(px(q[2]),py(q[3]));m.strokeStyle='hsl('+(215-2.65*(v[5]-30))+',72%,37%)';m.stroke()}
+ for(let j=0;j<rows.length;j+=3){let v=rows[j],q=rows[Math.min(rows.length-1,j+3)];m.beginPath();m.moveTo(px(v[2]),py(v[3]));m.lineTo(px(q[2]),py(q[3]));m.strokeStyle='hsl('+(215-2.65*(v[5]-30))+',72%,37%)';m.stroke()}
  let p=canvas(plots);traces=p.canvas;w=plots.width;h=plots.height;
- let left=w<1250?170:263;gx=v=>left+(w-left-36)*v/120;gy=(j,v)=>22+(h-74)/5*(j+.93-.86*(v-graphs[j][2])/(graphs[j][3]-graphs[j][2]));
+ let left=w<1250?170:263;gx=v=>left+(w-left-36)*v/duration;gy=(j,v)=>22+(h-74)/5*(j+.93-.86*(v-graphs[j][2])/(graphs[j][3]-graphs[j][2]));
  p.lineWidth=1;p.font='22px system-ui';p.textAlign='center';
- for(let i=0;i<=120;i+=w<1200?20:10){p.fillStyle='#526575';p.fillText(i+' s',gx(i),h-14);p.beginPath();p.moveTo(gx(i),18);p.lineTo(gx(i),h-54);p.strokeStyle='#ccd6df';p.stroke()}
+ const step=[1,2,5,10,15,20,30,60,90,120,180,300].find(s=>duration/s<=(w-left)/135) || 300;
+ for(let i=0;i<=duration;i+=step){p.fillStyle='#526575';p.fillText(i+' s',gx(i),h-14);p.beginPath();p.moveTo(gx(i),18);p.lineTo(gx(i),h-54);p.strokeStyle='#ccd6df';p.stroke()}
  for(let q of data.incidents){p.fillStyle='#fde6dc';p.fillRect(gx(q[0]),18,Math.max(5,gx(q[1])-gx(q[0])),h-74)}
  graphs.forEach(([name,unit,min,max,keys],i)=>{
  p.fillStyle='#243c48';p.font='600 '+(w<1250?18:24)+'px system-ui';p.textAlign='left';p.fillText(name,14,gy(i,(max+min)/2)-5);
@@ -56,7 +63,7 @@ function update(){
  let p=plots.getContext('2d');p.drawImage(traces,0,0);p.strokeStyle='#172939';p.lineWidth=3;p.beginPath();p.moveTo(gx(v[0]),14);p.lineTo(gx(v[0]),plots.height-53);p.stroke();
  $('values').innerHTML=[['Distance',v[4].toFixed(1)+' m'],['Speed',v[5].toFixed(1)+' km/h'],['Throttle / brake',v[6].toFixed(1)+' / '+v[7].toFixed(1)+' %'],['Handwheel',v[8].toFixed(1)+'°'],['Steering torque',v[9].toFixed(2)+' Nm'],['Long. / lat.',v[10].toFixed(2)+' / '+v[11].toFixed(2)+' g'],['Front L / R',Math.round(v[12])+' / '+Math.round(v[13])+' N'],['Rear L / R',Math.round(v[14])+' / '+Math.round(v[15])+' N'],['Cone clearance',v[17].toFixed(2)+' m']].map(([k,s])=>'<div><label>'+k+'</label><b class="'+(k=='Cone clearance'&&v[17]<0?'red':'')+'">'+s+'</b></div>').join('')
 }
-function go(t){run=false;$('play').textContent='Play';slider.value=Math.round(t*120);update()}
+function go(t){run=false;$('play').textContent='Play';slider.value=t>=duration?slider.max:Math.round(t*120);update()}
 slider.oninput=()=>go(slider.value/120);
 plots.onpointermove=e=>{if(e.buttons)go((e.offsetX*2-gx(0))/(gx(1)-gx(0)))};
 plots.onpointerdown=e=>go((e.offsetX*2-gx(0))/(gx(1)-gx(0)));
