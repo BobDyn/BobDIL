@@ -5,8 +5,7 @@ namespace BobDIL
 {
     public sealed partial class DrivingHud
     {
-        // Shared palette and typography with bobdyn.com. These assets are bundled
-        // locally; the menu never needs a web connection.
+        // Menu fonts and colors are bundled for offline use.
         static readonly Color menuBackground=new Color32(14,17,22,255),menuSurface=new Color32(19,23,32,255),
             menuBlue=new Color32(78,161,255,255),menuWhite=new Color32(236,238,241,255),
             menuMuted=new Color32(161,167,178,255),menuRule=new Color32(41,46,54,255);
