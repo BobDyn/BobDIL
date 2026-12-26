@@ -6,11 +6,11 @@ The initial target is Linux x86-64. Vehicle binaries, garages and logs stay loca
 
 | Task | Source |
 | --- | --- |
-| Prepare or load a vehicle | [FMU importer](tools/prepare_fmu.py), [vehicle library](Assets/BobDIL/VehicleLibrary.cs) and [managed session](Assets/BobDIL/FmuSession.cs) |
-| Change simulation timing | [Native FMI host](native/bobdil_fmi.c), [worker](Assets/BobDIL/DrivingWorker.cs) and [driving session](Assets/BobDIL/DrivingSession.cs) |
-| Edit input or telemetry | [Keyboard](Assets/BobDIL/KeyboardDriver.cs), [forces](Assets/BobDIL/DrivingForces.cs) and [telemetry](Assets/BobDIL/DrivingTelemetry.cs) |
-| Build a course | [Paired cones](tools/import_track.py), [Michigan plans](tools/import_michigan.py) and [Unity track format](Assets/BobDIL/TrackConfig.cs) |
-| Play back a lap | [Replay export](tools/export_replay.py) and [Unity playback](Assets/BobDIL/LapPlayback.cs) |
+| Prepare or load a vehicle | [FMU importer](tools/prepare_fmu.py), [vehicle library](Assets/BobDIL/Vehicles/VehicleLibrary.cs) and [managed session](Assets/BobDIL/Vehicles/FmuSession.cs) |
+| Change simulation timing | [Native FMI host](native/bobdil_fmi.c), [worker](Assets/BobDIL/Driving/DrivingWorker.cs) and [driving session](Assets/BobDIL/Driving/DrivingSession.cs) |
+| Edit input or telemetry | [Keyboard](Assets/BobDIL/Driving/KeyboardDriver.cs), [forces](Assets/BobDIL/Driving/DrivingForces.cs) and [telemetry](Assets/BobDIL/Driving/DrivingTelemetry.cs) |
+| Build a course | [Paired cones](tools/import_track.py), [Michigan plans](tools/import_michigan.py) and [Unity track format](Assets/BobDIL/Courses/TrackConfig.cs) |
+| Play back a lap | [Replay export](tools/export_replay.py) and [Unity playback](Assets/BobDIL/Driving/LapPlayback.cs) |
 
 ## Checks
 
