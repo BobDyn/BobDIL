@@ -14,7 +14,7 @@ The initial target is Linux x86-64. Vehicle binaries, garages and logs stay loca
 
 ## Checks
 
-`make ci` runs the same checks as CI: the native build and its boundary tests, the script checks and the importer, campus and replay tests. `make help` lists each target. The importer tests read a BobSim clone at `BOBSIM_ROOT` (`../BobSim` by default). CI pins the BobSim commit in `.github/workflows/ci.yml`. `make clean` removes `build/`, the Unity caches and the Python caches.
+`make ci` runs the same checks as CI: the native build and its boundary tests, the script checks and the importer, campus and replay tests. `make help` lists each target. The importer tests read a BobSim clone at `BOBSIM_ROOT` (`../BobSim` by default). Course imports use `bobsim/analyses/lap/core/track.py` and `bobsim/tracks` from the [BobSim package layout](https://github.com/BobDyn/BobSim/pull/229). The [CI workflow](.github/workflows/ci.yml) pins a matching revision. `make clean` removes `build/`, the Unity caches and the Python caches.
 
 ## Native host
 

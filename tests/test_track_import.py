@@ -30,12 +30,10 @@ class TrackImportTests(unittest.TestCase):
         root = Path(self.temp.name)
         with self.assertRaisesRegex(FileNotFoundError, 'BobSim'):
             importer.track_sources(root)
-        for code, data in (("simulations/lap/core", "simulations/lap/tracks"),
-                           ("bobsim/analyses/lap/core", "bobsim/tracks")):
-            source = root / code / "track.py"
-            source.parent.mkdir(parents=True)
-            source.touch()
-            self.assertEqual(importer.track_sources(root), (source, root / data))
+        source = root / "bobsim/analyses/lap/core/track.py"
+        source.parent.mkdir(parents=True)
+        source.touch()
+        self.assertEqual(importer.track_sources(root), (source, root / "bobsim/tracks"))
 
     def test_both_headers_and_duplicate_closure(self):
         modern = self.write()
