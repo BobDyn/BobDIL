@@ -16,9 +16,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build/native
-      - run: python3 -m unittest discover -s tests -p test_boundary.py -v
+      - run: make test-native
   tools:
     name: Python Checks
     runs-on: ubuntu-latest
@@ -28,10 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m compileall -q tools tests
-      - run: python tools/check_sources.py
-      - run: python tools/prepare_fmu.py --help
-      - run: python tools/smoke_test.py --help
+      - run: make check-tools PYTHON=python
       - uses: actions/checkout@v4
         with:
           repository: BobDyn/BobSim
@@ -44,7 +39,4 @@ jobs:
       - name: Verify cone maps and vehicle imports against BobSim
         env:
           BOBSIM_ROOT: ${{ github.workspace }}/BobSim
-        run: |
-          python -m unittest discover -s tests -p 'test_*_import.py' -v
-          python -m unittest discover -s tests -p test_campus.py -v
-          python -m unittest discover -s tests -p test_replay.py -v
+        run: make test-tools PYTHON=python

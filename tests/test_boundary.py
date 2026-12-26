@@ -1,15 +1,13 @@
 import ctypes as C
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
-from fmi_host import load_host
-from prepare_fmu import prepare
+from native.fmi_host import load_host
+from importers.prepare_fmu import prepare
 
 
 class NativeBoundaryTests(unittest.TestCase):

@@ -1,16 +1,13 @@
 import os
 import csv
 import json
-import importlib.util
+from importers import import_track as importer
 from pathlib import Path
 import tempfile
 import unittest
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('track_import', ROOT / 'tools/import_track.py')
-importer = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(importer)
 BOBSIM = Path(os.environ.get('BOBSIM_ROOT', ROOT.parent / 'BobSim'))
 
 
@@ -28,6 +25,17 @@ class TrackImportTests(unittest.TestCase):
             w.writerow(['left_x_m','left_y_m','right_x_m','right_y_m'] if legacy else ['x1','y1','x2','y2'])
             w.writerows(self.rows if rows is None else rows)
         return importer.bake(self.path, BOBSIM)
+
+    def test_track_source_layout(self):
+        root = Path(self.temp.name)
+        with self.assertRaisesRegex(FileNotFoundError, 'BobSim'):
+            importer.track_sources(root)
+        for code, data in (("simulations/lap/core", "simulations/lap/tracks"),
+                           ("bobsim/analyses/lap/core", "bobsim/tracks")):
+            source = root / code / "track.py"
+            source.parent.mkdir(parents=True)
+            source.touch()
+            self.assertEqual(importer.track_sources(root), (source, root / data))
 
     def test_both_headers_and_duplicate_closure(self):
         modern = self.write()
@@ -62,7 +70,7 @@ class TrackImportTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.write(rows)
 
     def test_michigan_sae_plans(self):
-        from tools.import_michigan import PLANS
+        from importers.import_michigan import PLANS
         for year, count, pointers, length in [(2019, 527, 113, 2028.55), (2022, 441, 58, 1048.84)]:
             with self.subTest(year=year):
                 asset = ROOT / f'Assets/BobDIL/Config/Tracks/michigan-{year}-sae.json'
@@ -86,7 +94,7 @@ class TrackImportTests(unittest.TestCase):
                 self.assertAlmostEqual(distances.sum(), length, delta=0.1)
 
     def test_michigan_import_rejects_unknown_plan_before_conversion(self):
-        from tools.import_michigan import extract
+        from importers.import_michigan import extract
         self.path.write_bytes(b'unrecognized')
         for year in (2019, 2022):
             with self.assertRaisesRegex(ValueError, str(year)):
@@ -94,7 +102,7 @@ class TrackImportTests(unittest.TestCase):
         self.assertFalse((self.path.parent / "out").exists())
 
     def test_michigan_matches_source_scale_and_cones(self):
-        result=importer.bake(BOBSIM/'simulations/lap/tracks/endurance_michigan_2019.csv', BOBSIM)
+        result=importer.bake(importer.track_sources(BOBSIM)[1] / 'endurance_michigan_2019.csv', BOBSIM)
         self.assertEqual(len(result['cones1']),150)
         self.assertEqual(result['cones1'][0],{'x':98.966614,'y':121.217793})
         self.assertEqual(result['cones2'][0],{'x':99.075477,'y':116.982993})

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from tools.export_replay import (
+from replay.export_replay import (
     COURSE,
     COURSES,
     course_year,
@@ -118,7 +118,7 @@ class ReplayTests(unittest.TestCase):
             laps=[dict(clean=True, lap_s=2 / 120), lap],
             course_sha256=hashlib.sha256(COURSES[2022].read_bytes()).hexdigest(),
         )
-        with patch("tools.export_replay.peaks", return_value=(np.zeros((4, 4)),) * 2):
+        with patch("replay.export_replay.peaks", return_value=(np.zeros((4, 4)),) * 2):
             data = frames_for(z, None, result)
         self.assertEqual(struct.unpack_from("<ii", data), (2022120, 4))
         frames = np.frombuffer(data, dtype="<f4", offset=24).reshape(-1, 44)
