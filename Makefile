@@ -31,10 +31,10 @@ test-native: native
 	$(PYTHON) -m unittest discover -s tests -p test_boundary.py -v
 
 check-tools:
-	$(PYTHON) -m compileall -q tools tests
-	$(PYTHON) tools/check_sources.py
-	$(PYTHON) tools/prepare_fmu.py --help >/dev/null
-	$(PYTHON) tools/smoke_test.py --help >/dev/null
+	$(PYTHON) -m compileall -q importers native replay tests
+	$(PYTHON) tests/check_sources.py
+	$(PYTHON) importers/prepare_fmu.py --help >/dev/null
+	$(PYTHON) native/smoke_test.py --help >/dev/null
 
 test-tools:
 	BOBSIM_ROOT="$(BOBSIM_ROOT)" $(PYTHON) -m unittest discover -s tests -p 'test_*_import.py' -v
@@ -48,4 +48,4 @@ ci: test-native check-tools test-tools
 # UserSettings stays, because it holds your editor layout.
 clean:
 	rm -rf build .pytest_cache Library Temp Logs Obj obj
-	find tools tests -name __pycache__ -type d -prune -exec rm -rf {} +
+	find importers native replay tests -name __pycache__ -type d -prune -exec rm -rf {} +

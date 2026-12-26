@@ -48,15 +48,17 @@ namespace BobDIL.Editor
         public static void Import()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode) { UnityEngine.Debug.LogWarning("Stop Play before importing a course."); return; }
-            string source=EditorUtility.OpenFilePanel("BobSim paired cone map (metres)",Path.GetFullPath("../BobSim/simulations/lap/tracks"),"csv");
+            string bobsim=EditorPrefs.GetString("BobDIL.TrackSource",Path.GetFullPath("../BobSim"));
+            string tracks=Path.Combine(bobsim,"bobsim/tracks");
+            if(!Directory.Exists(tracks)) tracks=Path.Combine(bobsim,"simulations/lap/tracks");
+            string source=EditorUtility.OpenFilePanel("BobSim paired cone map (metres)",tracks,"csv");
             if(string.IsNullOrEmpty(source)) return;
             string temporary=Path.Combine(Path.GetTempPath(),"bobdil-track-"+Guid.NewGuid().ToString("N")+".json");
             try
             {
-                string bobsim=EditorPrefs.GetString("BobDIL.TrackSource",Path.GetFullPath("../BobSim"));
                 string python=EditorPrefs.GetString("BobDIL.TrackPython",Path.Combine(bobsim,".venv/bin/python"));
                 if(!File.Exists(python)) throw new FileNotFoundException("Use BobDIL → Set Cone Map Import Tools to select BobSim's Python (NumPy and SciPy).",python);
-                string args=Arg(Path.GetFullPath("tools/import_track.py"))+" "+Arg(source)+" --bobsim "+Arg(bobsim)+" --output "+Arg(temporary);
+                string args=Arg(Path.GetFullPath("importers/import_track.py"))+" "+Arg(source)+" --bobsim "+Arg(bobsim)+" --output "+Arg(temporary);
                 using(var process=Process.Start(new ProcessStartInfo(python,args) {UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true}))
                 {
                     var stdout=process.StandardOutput.ReadToEndAsync(); var stderr=process.StandardError.ReadToEndAsync();

@@ -9,7 +9,7 @@ from rasterio.windows import from_bounds, Window
 from pyproj import Transformer
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/'tools/data'
+DATA=ROOT/'importers/data'
 meta=json.loads((DATA/'ut-dem-source.json').read_text())
 convert=Transformer.from_crs(4326,26914,always_xy=True)
 x,y=convert.transform(-97.737441248848,30.283473995364)

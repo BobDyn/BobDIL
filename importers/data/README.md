@@ -2,7 +2,7 @@
 
 Cached on 2026-12-13. Runtime rendering is offline. Building footprints and
 street geometry retain their source coordinates; the simulator does not move
-landmarks to make a composition. `tools/create_speedway.py` projects WGS84 into
+landmarks to make a composition. `importers/create_speedway.py` projects WGS84 into
 a local azimuthal equidistant metric frame, then rotates it 5.191200882° to align
 +Z with Speedway. Origin: longitude -97.737441248848, latitude 30.283473995364,
 the mapped Speedway / East 21st Street junction.
@@ -79,7 +79,7 @@ https://oakview.psprop.net/
 Regenerate with Python 3 and `shapely>=2.1`, `pyproj` installed:
 
 ```
-python3 tools/create_speedway.py
+python3 importers/create_speedway.py
 ```
 
 The generator checks loop closure, self-intersection, junction deviation and

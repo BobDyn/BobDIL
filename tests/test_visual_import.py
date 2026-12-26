@@ -3,17 +3,15 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
-import sys
 import struct
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
 HAS_YAML = importlib.util.find_spec("yaml") is not None
 if HAS_YAML:
     import yaml
-    from import_visuals import frame, vehicle, read
+    from importers.import_visuals import frame, vehicle, read
 
 
 @unittest.skipUnless(HAS_YAML, "Visual import tests require PyYAML (BobSim .venv has it)")

@@ -17,7 +17,7 @@ campus=json.loads((OUT/'campus.json').read_text())
 local=CRS.from_proj4(f"+proj=aeqd +lat_0={campus['originLatitude']} +lon_0={campus['originLongitude']} +datum=WGS84 +units=m")
 angle=math.radians(campus['northRotationDegrees']);c,s=math.cos(angle),math.sin(angle)
 x0,z0,step,width,height=-1250,-800,5,491,501
-with rasterio.open(ROOT/'tools/data/ut-dem-2017.tif') as dem:
+with rasterio.open(ROOT/'importers/data/ut-dem-2017.tif') as dem:
     raster=dem.read(1);convert=Transformer.from_crs(local,dem.crs,always_xy=True)
     def sample(x,z):
         e,n=convert.transform(x*c+z*s,-x*s+z*c)

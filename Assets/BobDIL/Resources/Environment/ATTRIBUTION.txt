@@ -49,7 +49,7 @@ https://services9.arcgis.com/w9x0fkENXvuWZY26/ArcGIS/rest/services/Austin_Active
 https://services9.arcgis.com/w9x0fkENXvuWZY26/ArcGIS/rest/services/Street_Centerline/FeatureServer
 Surrounding buildings, streets and walkways: © OpenStreetMap contributors, ODbL.
 https://www.openstreetmap.org/copyright
-Cached source data, exact projection and limitations: tools/data/README.md.
+Cached source data, exact projection and limitations: importers/data/README.md.
 These replace the previous artistic campus placement. Architectural details and
 unknown building heights remain procedural approximations.
 

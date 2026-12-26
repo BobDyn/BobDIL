@@ -6,11 +6,11 @@ The initial target is Linux x86-64. Vehicle binaries, garages and logs stay loca
 
 | Task | Source |
 | --- | --- |
-| Prepare or load a vehicle | [FMU importer](tools/prepare_fmu.py), [vehicle library](Assets/BobDIL/Vehicles/VehicleLibrary.cs) and [managed session](Assets/BobDIL/Vehicles/FmuSession.cs) |
+| Prepare or load a vehicle | [FMU importer](importers/prepare_fmu.py), [vehicle library](Assets/BobDIL/Vehicles/VehicleLibrary.cs) and [managed session](Assets/BobDIL/Vehicles/FmuSession.cs) |
 | Change simulation timing | [Native FMI host](native/bobdil_fmi.c), [worker](Assets/BobDIL/Driving/DrivingWorker.cs) and [driving session](Assets/BobDIL/Driving/DrivingSession.cs) |
 | Edit input or telemetry | [Keyboard](Assets/BobDIL/Driving/KeyboardDriver.cs), [forces](Assets/BobDIL/Driving/DrivingForces.cs) and [telemetry](Assets/BobDIL/Driving/DrivingTelemetry.cs) |
-| Build a course | [Paired cones](tools/import_track.py), [Michigan plans](tools/import_michigan.py) and [Unity track format](Assets/BobDIL/Courses/TrackConfig.cs) |
-| Play back a lap | [Replay export](tools/export_replay.py) and [Unity playback](Assets/BobDIL/Driving/LapPlayback.cs) |
+| Build a course | [Paired cones](importers/import_track.py), [Michigan plans](importers/import_michigan.py) and [Unity track format](Assets/BobDIL/Courses/TrackConfig.cs) |
+| Play back a lap | [Replay export](replay/export_replay.py) and [Unity playback](Assets/BobDIL/Driving/LapPlayback.cs) |
 
 ## Checks
 
@@ -34,15 +34,15 @@ The 2019 Michigan endurance route has a paired-gate import and a separate SAE dr
 
 The [June 2022 drawing](https://www.fsaeonline.com/CompResources/2022/1eed5fd6-ae07-4aac-a9e2-58358188140d/2022-Endurance-vPost.pdf) provides 383 upright cones, 58 pointers and a 1,048.84 m progress guide. Six annotated slalom intervals determine the scale. Both courses appear in the driving menu. Each map represents the published drawing, with possible differences from placement on event day.
 
-The importer uses Poppler’s `pdftocairo` and checks the original PDF digest, symbol counts and timing direction. Each output directory receives a marker map, `cones.csv` and `other-marks.csv`. The 2019 command also remains available as `tools/import_michigan_2019.py`.
+The importer uses Poppler’s `pdftocairo` and checks the original PDF digest, symbol counts and timing direction. Each output directory receives a marker map, `cones.csv` and `other-marks.csv`. The 2019 command also remains available as `importers/import_michigan_2019.py`.
 
 ```sh
 python -m pip install numpy scipy PyYAML
 BOBSIM_ROOT=../BobSim python -m unittest discover -s tests -p 'test_*_import.py'
-python tools/import_track.py --help
-python tools/import_michigan.py --year 2019 plan-2019.pdf --output build/2019
-python tools/import_michigan.py --year 2022 plan-2022.pdf --output build/2022
-python tools/import_visuals.py --help
+python importers/import_track.py --help
+python importers/import_michigan.py --year 2019 plan-2019.pdf --output build/2019
+python importers/import_michigan.py --year 2022 plan-2022.pdf --output build/2022
+python importers/import_visuals.py --help
 ```
 
 The visual importer keeps frame attachment references, tube topology and finishes separate from the FMU calibration. Importing a visual configuration leaves the simulation parameters alone.
@@ -52,7 +52,7 @@ The visual importer keeps frame attachment references, tube topology and finishe
 Unity 6000.6.12f1 opens `Assets/BobDIL/Practice.unity` with the built-in renderer. After the native build, `cmake --install build/native` installs the plugin under Assets. A trusted driver-controlled FMU can be staged before building or imported in the Garage. The placeholder EV is available separately for testing the scene. The public project includes no vehicle binaries.
 
 ```sh
-python tools/prepare_fmu.py ../BobSim/Build/driving/LiteDirect.fmu --destination Assets/StreamingAssets/LiteDIL
+python importers/prepare_fmu.py ../BobSim/Build/driving/LiteDirect.fmu --destination Assets/StreamingAssets/LiteDIL
 "$UNITY" -batchmode -nographics -quit -projectPath "$PWD" -executeMethod PracticeBuild.Run
 build/practice-player/BobDIL.x86_64 -michiganPractice
 ```
@@ -69,12 +69,12 @@ Environment credits and licensing are in [ATTRIBUTION.txt](Assets/BobDIL/Resourc
 
 ## Campus data
 
-[Geographic source notes](tools/data/README.md) document the projection, authorship and map limits. The shipped grid runs offline. The optional generators use NumPy, pyproj, rasterio and Shapely 2.1 or later. The first command fetches the public USGS crop, which stays outside Git.
+[Geographic source notes](importers/data/README.md) document the projection, authorship and map limits. The shipped grid runs offline. The optional generators use NumPy, pyproj, rasterio and Shapely 2.1 or later. The first command fetches the public USGS crop, which stays outside Git.
 
 ```sh
-python tools/fetch_campus_elevation.py
-python tools/create_speedway.py
-python tools/create_campus_elevation.py
+python importers/fetch_campus_elevation.py
+python importers/create_speedway.py
+python importers/create_campus_elevation.py
 ```
 
 ## Michigan lap playback
@@ -82,7 +82,7 @@ python tools/create_campus_elevation.py
 The BobSim Michigan study records a continuous approach and one or more timed laps. Every timed lap must pass clearance and marker checks. The study exports the fastest lap by default, with `--lap 2` selecting the second lap. The exporter checks the clean result and the hashes of the course, trace, telemetry and FMU. It reads MF5.2 start values from the matching archive to estimate tire force peaks. NumPy and SciPy are required.
 
 ```sh
-python tools/export_replay.py ../BobSim/Build/lap ../BobSim/Build/driving/LiteDirect.fmu
+python replay/export_replay.py ../BobSim/Build/lap ../BobSim/Build/driving/LiteDirect.fmu
 build/practice-player/BobDIL.x86_64 -recordedLap ../BobSim/Build/lap/lap.bin
 ```
 

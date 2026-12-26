@@ -315,7 +315,7 @@ namespace BobDIL.Editor
                 if (vehiclePath == null) File.Copy(ConfigDir+"/vehicle.json",Path.Combine(temp,"vehicle.json"));
                 string python = EditorPrefs.GetString("BobDIL.YamlPython",Path.GetFullPath("../BobSim/.venv/bin/python"));
                 if (!File.Exists(python)) throw new FileNotFoundException("Choose BobDIL → Set YAML Import Python (requires PyYAML).",python);
-                string args = Arg(Path.GetFullPath("tools/import_visuals.py"))+" --output "+Arg(temp);
+                string args = Arg(Path.GetFullPath("importers/import_visuals.py"))+" --output "+Arg(temp);
                 if (vehiclePath != null) args += " --vehicle "+Arg(Path.GetFullPath(vehiclePath));
                 args += " --frame "+Arg(Path.GetFullPath(framePath ?? FramePath));
                 using (var process = Process.Start(new ProcessStartInfo(python,args) {

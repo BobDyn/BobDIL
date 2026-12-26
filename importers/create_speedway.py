@@ -1,6 +1,6 @@
 """Generate BobDIL's campus from cached public geographic data.
 Dependencies: shapely>=2.1, pyproj. No runtime network dependency.
-Geometry sources and attribution: tools/data/README.md.
+Geometry sources and attribution: importers/data/README.md.
 """
 import json, math
 from pathlib import Path
@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 from shapely import constrained_delaunay_triangles, make_valid, orient_polygons, transform as project_shape
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/'tools/data'
+DATA=ROOT/'importers/data'
 ORIGIN=(-97.737441248848,30.283473995364)  # UT street junction: 21st / Speedway
 project=Transformer.from_crs(4326,CRS.from_proj4(f'+proj=aeqd +lat_0={ORIGIN[1]} +lon_0={ORIGIN[0]} +datum=WGS84 +units=m'),always_xy=True)
 e,n=project.transform(-97.736814310509,30.289462555535)
