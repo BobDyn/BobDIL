@@ -15,11 +15,10 @@ import sys
 def track_sources(bobsim):
     """Resolve the track implementation and its matching bundled courses."""
     root = Path(bobsim).resolve()
-    for module, tracks in (('bobsim/analyses/lap/core/track.py', 'bobsim/tracks'),
-                           ('simulations/lap/core/track.py', 'simulations/lap/tracks')):
-        if (root / module).is_file():
-            return root / module, root / tracks
-    raise FileNotFoundError(f'No BobSim track implementation under {root}. Check --bobsim.')
+    module = root / 'bobsim/analyses/lap/core/track.py'
+    if not module.is_file():
+        raise FileNotFoundError(f'No BobSim track implementation at {module}. Check --bobsim.')
+    return module, root / 'bobsim/tracks'
 
 
 def load_corridor_type(bobsim):
