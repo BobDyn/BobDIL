@@ -8,6 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from fmi_host import load_host
 from prepare_fmu import prepare
 
 
@@ -22,19 +23,7 @@ class NativeBoundaryTests(unittest.TestCase):
                         str(ROOT / 'tests/status_fmu.c')]
         subprocess.run([*compile_fixture, '-o', str(cls.binary)], check=True)
         subprocess.run([*compile_fixture, '-DTEST_SLOPES', '-o', str(cls.interpolating)], check=True)
-        cls.lib = C.CDLL(str(ROOT / 'build/native/libbobdil_fmi.so'))
-        signatures = {
-            'bd_open': (C.c_void_p, [C.c_char_p, C.c_char_p, C.c_char_p, C.c_char_p, C.c_int]),
-            'bd_close': (None, [C.c_void_p]),
-            'bd_initialize': (C.c_int, [C.c_void_p, C.c_double, C.c_double]),
-            'bd_time': (C.c_double, [C.c_void_p]),
-            'bd_step': (C.c_int, [C.c_void_p, C.c_double]),
-            'bd_set_real': (C.c_int, [C.c_void_p, C.POINTER(C.c_uint), C.POINTER(C.c_double), C.c_int]),
-        }
-        signatures['bd_set_input_slopes'] = signatures['bd_set_real']
-        for name, (result, args) in signatures.items():
-            fn = getattr(cls.lib, name)
-            fn.restype, fn.argtypes = result, args
+        cls.lib = load_host(ROOT / 'build/native/libbobdil_fmi.so')
 
     @classmethod
     def tearDownClass(cls):

@@ -2,7 +2,15 @@
 
 [BobDIL](https://bobdyn.org/bobdil/) is the Unity driver-in-the-loop application for BobDyn. It consumes driver-controlled FMI 2.0 Co-Simulation vehicles built with BobLib and BobSim.
 
-Linux x86-64 is the initial target. Vehicle binaries, user garages and driving logs stay local.
+The initial target is Linux x86-64. Vehicle binaries, garages and logs stay local.
+
+| Task | Source |
+| --- | --- |
+| Prepare or load a vehicle | [FMU importer](tools/prepare_fmu.py), [vehicle library](Assets/BobDIL/VehicleLibrary.cs) and [managed session](Assets/BobDIL/FmuSession.cs) |
+| Change simulation timing | [Native FMI host](native/bobdil_fmi.c), [worker](Assets/BobDIL/DrivingWorker.cs) and [driving session](Assets/BobDIL/DrivingSession.cs) |
+| Edit input or telemetry | [Keyboard](Assets/BobDIL/KeyboardDriver.cs), [forces](Assets/BobDIL/DrivingForces.cs) and [telemetry](Assets/BobDIL/DrivingTelemetry.cs) |
+| Build a course | [Paired cones](tools/import_track.py), [Michigan plans](tools/import_michigan.py) and [Unity track format](Assets/BobDIL/TrackConfig.cs) |
+| Play back a lap | [Replay export](tools/export_replay.py) and [Unity playback](Assets/BobDIL/LapPlayback.cs) |
 
 ## Checks
 
