@@ -8,6 +8,11 @@ from pathlib import Path
 import time
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .fmi_host import load_host
+else:
+    from fmi_host import load_host
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -15,19 +20,7 @@ def run(directory, steps, dt):
     directory = directory.resolve()
     model = ET.parse(directory / 'modelDescription.xml').getroot()
     variables = {v.get('name'): v for v in model.findall('./ModelVariables/ScalarVariable')}
-    plugin = C.CDLL(str(ROOT / 'Assets/Plugins/Linux/x86_64/libbobdil_fmi.so'))
-    signatures = {
-        'bd_open': (C.c_void_p, [C.c_char_p, C.c_char_p, C.c_char_p, C.c_char_p, C.c_int]),
-        'bd_close': (None, [C.c_void_p]), 'bd_error': (C.c_char_p, [C.c_void_p]),
-        'bd_time': (C.c_double, [C.c_void_p]),
-        'bd_initialize': (C.c_int, [C.c_void_p, C.c_double, C.c_double]),
-        'bd_step': (C.c_int, [C.c_void_p, C.c_double]),
-        'bd_set_real': (C.c_int, [C.c_void_p, C.POINTER(C.c_uint), C.POINTER(C.c_double), C.c_int]),
-        'bd_get_real': (C.c_int, [C.c_void_p, C.POINTER(C.c_uint), C.POINTER(C.c_double), C.c_int]),
-    }
-    for name, (result, args) in signatures.items():
-        fn = getattr(plugin, name)
-        fn.restype, fn.argtypes = result, args
+    plugin = load_host(ROOT / 'Assets/Plugins/Linux/x86_64/libbobdil_fmi.so')
     error = C.create_string_buffer(2048)
     binary = directory / 'binaries/linux64' / (model.find('CoSimulation').get('modelIdentifier') + '.so')
     h = plugin.bd_open(str(binary).encode(), model.get('guid').encode(),
